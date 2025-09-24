@@ -1,0 +1,1085 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://flowable.org/test" exporter="Flowable Open Source Modeler" exporterVersion="6.8.1">
+  <collaboration id="Collaboration">
+    <participant id="sid-B11FEDFD-3A25-4B5B-B69B-80219FC57A05" name="Validate BOM" processRef="bomValidationProcessCopy"></participant>
+  </collaboration>
+  <process id="bomValidationProcessCopy" name="Validate BOM" isExecutable="true">
+    <laneSet id="laneSet_bomValidationProcessCopy">
+      <lane id="sid-091D3018-17E5-4867-A03F-11824972F8C1" name="BOM I/O">
+        <flowNodeRef>startEvent1</flowNodeRef>
+        <flowNodeRef>extractSummary</flowNodeRef>
+        <flowNodeRef>sid-4BC004DE-449F-4B76-9919-1EA86C79E36C</flowNodeRef>
+        <flowNodeRef>sid-BC905033-E93F-4800-BA5E-F2EC5AC89736</flowNodeRef>
+        <flowNodeRef>updateResults</flowNodeRef>
+        <flowNodeRef>sid-B13EEA14-8588-4F5B-A82B-11CCEFFCB2B0</flowNodeRef>
+        <flowNodeRef>policyConstants</flowNodeRef>
+        <flowNodeRef>sid-BCE0ECFD-9BBC-4DC6-B457-B63836441DD2</flowNodeRef>
+        <flowNodeRef>sid-C2E3470E-2471-4955-A0BF-E4B3D7454811</flowNodeRef>
+        <flowNodeRef>sid-5A737ACF-CE4A-466D-B2C2-006B47EA03D6</flowNodeRef>
+        <flowNodeRef>sid-369B6A65-86E7-494D-918E-7893721FDF80</flowNodeRef>
+        <flowNodeRef>sid-58735FEB-732F-4D52-9C7E-795516475BAE</flowNodeRef>
+        <flowNodeRef>sid-A50999B3-9D06-4612-97E4-2074257EC78F</flowNodeRef>
+        <flowNodeRef>sid-38504BA9-8E6F-4324-A0D7-D9274305BCBD</flowNodeRef>
+        <flowNodeRef>sid-C1998943-01C6-4680-9463-1963492F9D88</flowNodeRef>
+        <flowNodeRef>sid-F5588549-F921-4CFF-8525-23C185AF669E</flowNodeRef>
+        <flowNodeRef>sid-82249CAD-8526-4489-96DE-017AE3A41BFC</flowNodeRef>
+      </lane>
+      <lane id="sid-6AFBED9A-682E-4930-819C-4CAD42F3F4E4" name="Validate License Count">
+        <flowNodeRef>allLicenseComputationDMN</flowNodeRef>
+        <flowNodeRef>sid-1324E8A1-A754-4047-9DC8-D6E51DF244A6</flowNodeRef>
+      </lane>
+      <lane id="sid-DC1BCC98-125B-47E5-A20E-4D9C34A0CA86" name="Validate Antivirus">
+        <flowNodeRef>callAntivirusComputationDMN</flowNodeRef>
+        <flowNodeRef>sid-39EDBE03-35D8-4AA3-AE97-A2C7AE7372CF</flowNodeRef>
+      </lane>
+      <lane id="sid-140479A0-6443-49F0-BE06-E6495924634E" name="Validate mandatory items">
+        <flowNodeRef>callMandatoryComputationDMN</flowNodeRef>
+        <flowNodeRef>sid-892AEDE3-6AD3-4D87-BF1A-56279A08E618</flowNodeRef>
+      </lane>
+      <lane id="sid-438D1801-1320-4B15-BE9F-D1DD2AA8530B" name="Validate Max/Min Computation">
+        <flowNodeRef>callMaxMinComputationDMN</flowNodeRef>
+        <flowNodeRef>sid-C435A51D-C0A8-417F-A085-A309F2572390</flowNodeRef>
+      </lane>
+      <lane id="sid-1E8AFA32-387E-41A2-BC29-8131F6CD3FD9" name="Conditional Validation">
+        <flowNodeRef>callConditionalValidationDMN</flowNodeRef>
+        <flowNodeRef>sid-86D251E3-7B6F-4230-A716-FE3259C1642A</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="startEvent1" flowable:formFieldValidation="true"></startEvent>
+    <scriptTask id="extractSummary" name="Extract BOM Summary" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <script><![CDATA[try {
+    def bom = execution.getVariable("bomDetails") ?: [:]
+
+    // ---------- helpers ----------
+    def toInt = { v ->
+        if (v == null) return 0
+        def s = v.toString().trim()
+        if (s ==~ /^-?\d+$/) return Integer.parseInt(s)
+        0
+    }
+    def ensureMap = { Map m, String k ->
+        if (!(m[k] instanceof Map)) m[k] = new LinkedHashMap<>()
+        (Map)m[k]
+    }
+    def addMetric = { Map m, String key, int value ->
+        m[key] = ((m[key] ?: 0) as int) + (value ?: 0)
+    }
+    def parseBaseFromPlan = { String plan ->
+        if (!plan) return [vcpu:0, vram:0, cores:0, sockets:0]
+        int vcpu = 0, vram = 0, cores = 0, sockets = 0
+        
+        def up = plan.toUpperCase()
+        println "🔍 Parsing plan: '${plan}'"
+        
+        // Extract vCPU/Cores (priority order: VPE-64 > "64 Core" > "64vCPU" > "64 vCPU")
+        def vcpuMatch = (up =~ /VPE-(\d+)/) ?: (up =~ /(\d+)\s*CORE/) ?: (up =~ /(\d+)VCPU/) ?: (up =~ /(\d+)\s*VCPU/)
+        if (vcpuMatch) {
+            def extractedCores = Integer.parseInt(vcpuMatch[0][1])
+            cores = extractedCores
+            vcpu = extractedCores
+            println "🔍 Extracted cores/vcpu: ${extractedCores}"
+        }
+        
+        // Extract sockets from "2x32 CPU" or "2x16 CPU" pattern
+        def socketMatch = up =~ /(\d+)X(\d+)\s*CPU/
+        if (socketMatch) {
+            sockets = Integer.parseInt(socketMatch[0][1])
+            def coresPerSocket = Integer.parseInt(socketMatch[0][2])
+            // For socket patterns, total cores = sockets * cores per socket
+            def totalCores = sockets * coresPerSocket
+            // If we have both VPE-64 and 2x32 CPU, verify they match (64 = 2*32)
+            if (cores > 0 && cores != totalCores) {
+                println "🔍 Warning: VPE cores (${cores}) != socket calculation (${totalCores}), keeping VPE value"
+            } else if (cores == 0) {
+                cores = totalCores
+                vcpu = totalCores
+            }
+            println "🔍 Extracted sockets: ${sockets}, cores per socket: ${coresPerSocket}"
+        }
+        
+        // Extract vRAM (GB)
+        def vramMatch = up =~ /(\d+)\s*GB/ ?: up =~ /(\d+)GB/ ?: up =~ /(\d+)\s*TB/
+        if (vramMatch) {
+            def value = Integer.parseInt(vramMatch[0][1])
+            vram = up.contains("TB") ? value * 1024 : value
+            println "🔍 Extracted vRAM: ${vram} GB"
+        }
+        
+        println "🔍 Final parsed values - vcpu=${vcpu}, cores=${cores}, sockets=${sockets}, vram=${vram}"
+        [vcpu: vcpu, vram: vram, cores: cores, sockets: sockets]
+    }
+    def isVCpuAddon = { String n ->
+        n != null && (n.equalsIgnoreCase("vCPU") || n.toUpperCase().contains("ADD-VCPU"))
+    }
+    def isVRamAddon = { String n ->
+        n != null && (n.equalsIgnoreCase("vRAM") || n.toUpperCase().contains("ADD-VRAM"))
+    }
+    def mapOsKey = { String osType, List<String> osNames ->
+        def t = (osType ?: "").toLowerCase()
+        def names = (osNames ?: []).collect { (it ?: "").toUpperCase() }
+        
+        println "🔍 mapOsKey input - osType: '${osType}' -> '${t}', osNames: ${osNames} -> ${names}"
+        
+        // Map to existing DMN OS keys only - enhanced detection
+        if (t.contains("windows") || t.contains("win") || names.any { it.startsWith("WIN") || it.contains("WINDOWS") }) {
+            println "🔍 mapOsKey detected WINDOWS"
+            return "windows"
+        }
+        if (t.contains("suse")    || names.any { it.contains("SUSE") })  return "suse"
+        if (t.contains("rhel")    || names.any { it.contains("RHEL") })  return "rhel"
+        if (t.contains("entlnx")  || names.any { it.contains("ENTLNX") }) return "entlnx"
+        if (t.contains("linux")   || names.any { it.contains("CENTOS") || it.contains("UBUNTU") || it.contains("OPEN-SOURCE") || it.contains("ORACLE") })
+            return "open-source-linux-os"
+        
+        println "🔍 mapOsKey falling back to unknown"
+        return "unknown"
+    }
+    def osKeyFromOsName = { String osName ->
+        def n = (osName ?: "").toUpperCase()
+        
+        // Map to existing DMN OS keys only
+        if (n.startsWith("WIN")) return "windows"
+        if (n.contains("SUSE"))  return "suse"
+        if (n.contains("RHEL"))  return "rhel"
+        if (n.contains("ENTLNX")) return "entlnx"
+        if (n.contains("CENTOS") || n.contains("UBUNTU") || n.contains("OPEN-SOURCE") || n.contains("ORACLE"))
+            return "open-source-linux-os"
+            
+        return "unknown"
+    }
+    def dbBucket = { String name ->
+        if (!name) return null
+        def up = name.toUpperCase()
+        if (up.contains("MS-SQL")) return "db-ms-sql"
+        if (up.contains("MYSQL"))  return "db-my-sql"
+        return null
+    }
+
+    // ---- order_type passthrough (bk-compat) ----
+    def orderType = "new"
+    if (bom instanceof com.fasterxml.jackson.databind.JsonNode) {
+        orderType = bom.has("order_type") ? bom.get("order_type").asText() : "new"
+    } else if (bom instanceof Map) {
+        orderType = bom["order_type"]?.toString() ?: "new"
+    }
+    execution.setVariable("orderType", orderType)
+
+    def isVpiPlan = { String plan -> (plan ?: "").toUpperCase().contains("VPI") }
+
+    // ---------- holders ----------
+    def computeMap = new LinkedHashMap<>()   // OS -> selectedPlan(as-is) -> metrics
+    def minMaxMap  = new LinkedHashMap<>()   // all category keys LOWERCASE
+
+    // per-OS aggregates (kept for license DMN / back-compat) - using existing DMN OS keys
+    def osVCpuTotals    = new LinkedHashMap<>(["windows":0, "entlnx":0, "suse":0, "rhel":0, "open-source-linux-os":0, "db-ms-sql":0, "db-my-sql":0, "unknown":0])
+    def osSelectedPacks = new LinkedHashMap<>(["windows":0, "entlnx":0, "suse":0, "rhel":0, "open-source-linux-os":0, "db-ms-sql":0, "db-my-sql":0, "unknown":0])
+
+    // alias accumulators → to feed legacy DMNs that read VPE-HOST/VPI under computeMap
+    def aliasAgg = new LinkedHashMap<>()  // os -> [vpeHost:[vCpu:..,vRam:..,qty:..], vpi:[vCpu:..,vRam:..,qty:..]]
+    def ensureAlias = { String os ->
+        if (!(aliasAgg[os] instanceof Map)) {
+            aliasAgg[os] = [vpeHost:[vCpu:0, vRam:0, qty:0], vpi:[vCpu:0, vRam:0, qty:0]]
+        }
+        aliasAgg[os]
+    }
+
+    // flags & totals
+    boolean hasCompute = false, hasComputePaaS = false, hasNetworkItem = false, hasCloudInternet = false, hasStorage = false
+    int totalVCpuCount = 0, totalVRamCount = 0
+    Integer drPowerOn = null
+    
+    // counters for selectedPlanNoOsType logic
+    int computeQuantitySum = 0, paasQuantitySum = 0
+
+    // read categories
+    def categories = []
+    if (bom instanceof com.fasterxml.jackson.databind.JsonNode) {
+        categories = bom.has("selections") && bom.get("selections").isArray() ? bom.get("selections").toList() : []
+    } else if (bom instanceof Map) {
+        categories = (bom["selections"] instanceof Collection) ? (List) bom["selections"] : []
+    }
+
+    // Security NGAV-EDR quantity sum
+    int ngavEdrQtySum = 0
+    // Count of Windows VPI instances requiring antivirus (1 VPI = 1 antivirus)
+    int antivirusVpiVcpuCount = 0
+
+    categories.each { cat ->
+        String catName
+        List products
+        if (cat instanceof com.fasterxml.jackson.databind.JsonNode) {
+            catName = cat.get("name")?.asText()
+            products = cat.has("products") && cat.get("products").isArray() ? cat.get("products").toList() : []
+        } else {
+            catName = cat["name"]?.toString()
+            products = (cat["products"] instanceof Collection) ? (List)cat["products"] : []
+        }
+        if (!catName) return
+
+        switch (catName.toLowerCase()) {
+
+            // -------- compute (lowercase only in minMaxMap) --------
+            case "compute":
+                if (products && products.size() > 0) {
+                    hasCompute = true
+                    hasComputePaaS = true  // Enable license computation for compute products
+                    println "🔍 Setting hasComputePaaS = true for compute category with ${products.size()} products"
+                }
+                ensureMap(minMaxMap, "compute") // only PowerOnPeriod later if DR exists
+                products.each { p ->
+                    List planRows =
+                        (p instanceof com.fasterxml.jackson.databind.JsonNode)
+                          ? (p.has("planRows") && p.get("planRows").isArray() ? p.get("planRows").toList() : [])
+                          : ((p["planRows"] instanceof Collection) ? (List)p["planRows"] : [])
+                    planRows.each { pr ->
+                        println "🔍 Raw planRow: ${pr}"
+                        println "🔍 planRow type: ${pr.getClass()}"
+                        
+                        String selectedPlan; int qty = 0
+                        String osType = null
+                        String selectedMandatoryPlan = null
+                        List selectedOs = []; List dbService = []; List selectedAddOns = []
+
+                        if (pr instanceof com.fasterxml.jackson.databind.JsonNode) {
+                            selectedPlan         = pr.get("selectedPlan")?.asText()
+                            selectedMandatoryPlan= pr.get("selectedMandatoryPlan")?.asText()
+                            qty                  = toInt(pr.get("quantity")?.asText())
+                            osType               = pr.get("osType")?.asText() ?: pr.get("os")?.asText()
+                            println "🔍 JsonNode - osType: '${osType}', selectedMandatoryPlan: '${selectedMandatoryPlan}'"
+                            if (pr.has("selectedOs")      && pr.get("selectedOs").isArray())      selectedOs     = pr.get("selectedOs").toList()
+                            if (pr.has("dbService")       && pr.get("dbService").isArray())       dbService      = pr.get("dbService").toList()
+                            if (pr.has("selectedAddOns")  && pr.get("selectedAddOns").isArray())  selectedAddOns = pr.get("selectedAddOns").toList()
+                        } else {
+                            selectedPlan         = pr["selectedPlan"]?.toString()
+                            selectedMandatoryPlan= pr["selectedMandatoryPlan"]?.toString()
+                            qty                  = toInt(pr["quantity"])
+                            osType               = pr["osType"]?.toString() ?: pr["os"]?.toString()
+                            println "🔍 Map - osType: '${osType}', selectedMandatoryPlan: '${selectedMandatoryPlan}'"
+                            selectedOs    = (pr["selectedOs"]    instanceof Collection) ? (List)pr["selectedOs"]    : []
+                            dbService     = (pr["dbService"]     instanceof Collection) ? (List)pr["dbService"]     : []
+                            selectedAddOns= (pr["selectedAddOns"] instanceof Collection) ? (List)pr["selectedAddOns"] : []
+                        }
+
+                        // Detect OS from selectedMandatoryPlan (highest priority)
+                        if (!osType && selectedMandatoryPlan) {
+                            String mandatoryPlanUpper = selectedMandatoryPlan.toUpperCase()
+                            if (mandatoryPlanUpper.startsWith("WIN") || mandatoryPlanUpper.contains("WINDOWS")) {
+                                osType = "WINDOWS-OS"
+                                println "🔍 Detected Windows OS from selectedMandatoryPlan: '${selectedMandatoryPlan}'"
+                            } else if (mandatoryPlanUpper.contains("ENTLNX")) {
+                                osType = "ENTLNX-OS"
+                                println "🔍 Detected Enterprise Linux OS from selectedMandatoryPlan: '${selectedMandatoryPlan}'"
+                            } else if (mandatoryPlanUpper.contains("RHEL")) {
+                                osType = "RHEL-OS"
+                                println "🔍 Detected RHEL OS from selectedMandatoryPlan: '${selectedMandatoryPlan}'"
+                            } else if (mandatoryPlanUpper.contains("SUSE")) {
+                                osType = "SUSE-OS"
+                                println "🔍 Detected SUSE OS from selectedMandatoryPlan: '${selectedMandatoryPlan}'"
+                            }
+                        }
+
+                        // Check for mandatoryProducts in the parent product to determine OS (fallback)
+                        if (!osType && p["mandatoryProducts"] instanceof Collection) {
+                            List mandatoryProducts = (List)p["mandatoryProducts"]
+                            if (mandatoryProducts && mandatoryProducts.size() > 0) {
+                                osType = mandatoryProducts[0]?.toString()
+                                println "🔍 Found OS from mandatoryProducts: '${osType}'"
+                            }
+                        }
+
+                        println "🔍 Extracted values - selectedPlan: '${selectedPlan}', quantity: ${qty}, osType: '${osType}'"
+
+                        // OS resolve
+                        List osNames = selectedOs.collect { it instanceof Map ? it["name"]?.toString() : (it?.get("name")?.asText()) }
+                        String osKey = mapOsKey(osType, osNames)
+                        
+                        println "🔍 OS Debug - osType: '${osType}', selectedOs: ${selectedOs}, osNames: ${osNames}, final osKey: '${osKey}'"
+
+                        // Add to compute quantity sum
+                        computeQuantitySum += qty
+
+                        // Base + add-ons (vCPU / vRAM)
+                        def base = parseBaseFromPlan(selectedPlan)
+                        int baseVCpu = (base.vcpu ?: 0) * qty
+                        int baseVRam = (base.vram ?: 0) * qty
+                        int baseCores = (base.cores ?: 0) * qty
+                        int baseSockets = (base.sockets ?: 0) * qty
+                        int addVCpu = 0, addVRam = 0
+                        
+                        println "🔍 Processing plan: '${selectedPlan}' | OS: '${osType}' -> '${osKey}' | Qty: ${qty}"
+                        println "🔍 Parsed base: vcpu=${base.vcpu}, cores=${base.cores}, sockets=${base.sockets}, vram=${base.vram}"
+                        selectedAddOns.each { ao ->
+                            String name; int aQty = 0
+                            if (ao instanceof com.fasterxml.jackson.databind.JsonNode) {
+                                name = ao.get("name")?.asText()
+                                aQty = toInt(ao.get("quantity")?.asText())
+                            } else {
+                                name = ao["name"]?.toString()
+                                aQty = toInt(ao["quantity"])
+                            }
+                            if (isVCpuAddon(name)) addVCpu += aQty * qty
+                            if (isVRamAddon(name)) addVRam += aQty * qty
+                        }
+
+                        // computeMap aggregation under OS -> selectedPlan (as-is)
+                        def osNode   = ensureMap(computeMap, osKey)
+                        def planNode = ensureMap(osNode, (selectedPlan ?: "UNKNOWN"))
+                        addMetric(planNode, "vCpuCount", baseVCpu + addVCpu)
+                        addMetric(planNode, "vRamCount", baseVRam + addVRam)
+                        addMetric(planNode, "computeCount", qty)
+                        planNode["socketValue"] = (planNode["socketValue"] ?: 0)
+                        
+                        // License computation logic for compute plans based on osType/selectedOs
+                        // Map compute plans to DMN-compatible product types for license computation
+                        String productType = null
+                        if (selectedPlan) {
+                            String planUpper = selectedPlan.toUpperCase()
+                            
+                            // Order matters - check most specific patterns first
+                            if (planUpper.startsWith("GPU-VPI")) {
+                                productType = "GPU-VPI"
+                            } else if (planUpper.startsWith("GPU-VPE")) {
+                                productType = "GPU-VPE"
+                            } else if (planUpper.startsWith("GPU-EBM")) {
+                                productType = "GPU-EBM"
+                            } else if (planUpper.startsWith("SAP-VHANA") || planUpper.startsWith("SAP-vHANA")) {
+                                productType = "SAP-vHANA"
+                            } else if (planUpper.startsWith("SAP-PHANA") || planUpper.startsWith("SAP-pHANA")) {
+                                productType = "SAP-pHANA"
+                            } else if (planUpper.startsWith("SAP-VPI")) {
+                                productType = "SAP-VPI"
+                            } else if (planUpper.startsWith("VPI-HA")) {
+                                productType = "VPI"  // Map VPI-HA to VPI for license calculation
+                            } else if (planUpper.startsWith("VPE-HOST") || planUpper.startsWith("VPE-")) {
+                                productType = "VPE-HOST"
+                            } else if (planUpper.startsWith("MDS")) {
+                                productType = "MDS"
+                            } else if (planUpper.contains("VPI")) {
+                                productType = "VPI"
+                            }
+                        }
+                        
+                        println "🔍 Product type mapped: '${selectedPlan}' -> '${productType}'"
+                        
+                        // Add license computation metrics if we have a valid product type
+                        if (productType && osKey != "unknown") {
+                            def productTypeNode = ensureMap(osNode, productType)
+                            
+                            println "🔍 Creating license metrics for: ${osKey}.${productType}"
+                            
+                            // Calculate metrics based on product type and DMN requirements
+                            int totalVCpu = baseVCpu + addVCpu
+                            int totalCores = baseCores
+                            int totalSockets = baseSockets
+                            
+                            println "🔍 Metrics - VCpu: ${totalVCpu}, Cores: ${totalCores}, Sockets: ${totalSockets}"
+                            
+                            // Set metrics based on product type and what DMN expects
+                            switch (productType) {
+                                case "VPI":
+                                case "SAP-VPI":
+                                case "GPU-VPI":
+                                    // VPI types use vCpuCount
+                                    addMetric(productTypeNode, "vCpuCount", totalVCpu)
+                                    addMetric(productTypeNode, "coreCount", 0)
+                                    addMetric(productTypeNode, "gosCount", 0)
+                                    addMetric(productTypeNode, "socketCount", 0)
+                                    
+                                    // Only VPI-HA-1vCPU-1GBvRAM with Windows OS requires antivirus (1 instance = 1 antivirus license)
+                                    println "🔍 Antivirus check: osKey='${osKey}', selectedPlan='${selectedPlan}', qty=${qty}"
+                                    if (osKey == "windows" && selectedPlan == "VPI-HA-1vCPU-1GBvRAM") {
+                                        antivirusVpiVcpuCount += qty
+                                        println "🔍 Added ${qty} Windows VPI-HA-1vCPU-1GBvRAM instances to antivirusVpiVcpuCount (total now: ${antivirusVpiVcpuCount})"
+                                    } else {
+                                        println "🔍 Skipping antivirus calculation: plan='${selectedPlan}', osKey='${osKey}' (need VPI-HA-1vCPU-1GBvRAM + windows)"
+                                    }
+                                    break
+                                    
+                                case "VPE-HOST":
+                                case "GPU-VPE":
+                                    // VPE-HOST: Use cores if available, fallback to vCPU
+                                    if (totalCores > 0) {
+                                        addMetric(productTypeNode, "vCpuCount", 0)
+                                        addMetric(productTypeNode, "coreCount", totalCores)
+                                        println "🔍 VPE-HOST using coreCount: ${totalCores}"
+                                    } else if (totalVCpu > 0) {
+                                        addMetric(productTypeNode, "vCpuCount", totalVCpu)
+                                        addMetric(productTypeNode, "coreCount", 0)
+                                        println "🔍 VPE-HOST using vCpuCount: ${totalVCpu}"
+                                    }
+                                    
+                                    // RHEL and SUSE VPE-HOST use gosCount
+                                    if (osKey == "rhel" || osKey == "suse") {
+                                        int gosCountValue = totalCores > 0 ? totalCores : (totalVCpu > 0 ? totalVCpu : qty)
+                                        addMetric(productTypeNode, "gosCount", gosCountValue)
+                                    } else {
+                                        addMetric(productTypeNode, "gosCount", 0)
+                                    }
+                                    addMetric(productTypeNode, "socketCount", 0)
+                                    break
+                                    
+                                case "MDS":
+                                case "GPU-EBM":
+                                    // MDS uses different metric names per OS: Windows uses coreCount, others use cpuCount
+                                    addMetric(productTypeNode, "vCpuCount", 0)
+                                    if (osKey == "windows") {
+                                        addMetric(productTypeNode, "coreCount", totalCores > 0 ? totalCores : totalVCpu)
+                                        addMetric(productTypeNode, "cpuCount", 0)
+                                    } else {
+                                        addMetric(productTypeNode, "cpuCount", totalCores > 0 ? totalCores : totalVCpu)
+                                        addMetric(productTypeNode, "coreCount", 0)
+                                    }
+                                    addMetric(productTypeNode, "gosCount", 0)
+                                    addMetric(productTypeNode, "socketCount", totalSockets)
+                                    break
+                                    
+                                case "SAP-vHANA":
+                                    // SAP-vHANA uses vCpuCount
+                                    addMetric(productTypeNode, "vCpuCount", totalVCpu)
+                                    addMetric(productTypeNode, "coreCount", 0)
+                                    addMetric(productTypeNode, "gosCount", 0)
+                                    addMetric(productTypeNode, "socketCount", 0)
+                                    break
+                                    
+                                case "SAP-pHANA":
+                                    // SAP-pHANA uses coreCount and socketCount
+                                    addMetric(productTypeNode, "vCpuCount", 0)
+                                    addMetric(productTypeNode, "coreCount", totalCores > 0 ? totalCores : totalVCpu)
+                                    addMetric(productTypeNode, "gosCount", 0)
+                                    addMetric(productTypeNode, "socketCount", totalSockets)
+                                    break
+                                    
+                                default:
+                                    // Default case - use vCpuCount
+                                    addMetric(productTypeNode, "vCpuCount", totalVCpu)
+                                    addMetric(productTypeNode, "coreCount", 0)
+                                    addMetric(productTypeNode, "gosCount", 0)
+                                    addMetric(productTypeNode, "socketCount", 0)
+                                    break
+                            }
+                            
+                            // Always set computeCount and socketValue
+                            addMetric(productTypeNode, "computeCount", qty)
+                            productTypeNode["socketValue"] = (productTypeNode["socketValue"] ?: 0)
+                            
+                            println "🔍 License computation structure created:"
+                            println "🔍   computeMap['${osKey}']['${productType}'] = ${productTypeNode}"
+                        } else {
+                            // No valid product type - still store basic metrics in planNode
+                            addMetric(planNode, "gosCount", 0)
+                            addMetric(planNode, "coreCount", 0)
+                            addMetric(planNode, "socketCount", 0)
+                        }
+
+                        // totals (overall + per-OS)
+                        int rowVCpu = (baseVCpu + addVCpu)
+                        totalVCpuCount += rowVCpu
+                        totalVRamCount += (baseVRam + addVRam)
+                        osVCpuTotals[osKey] = ((osVCpuTotals[osKey] ?: 0) as int) + rowVCpu
+
+                        // DB services (optional)
+                        dbService.each { db ->
+                            String dbName; int dbQty = 0
+                            if (db instanceof com.fasterxml.jackson.databind.JsonNode) {
+                                dbName = db.get("name")?.asText()
+                                dbQty  = toInt(db.get("quantity")?.asText())
+                            } else {
+                                dbName = db["name"]?.toString()
+                                dbQty  = toInt(db["quantity"])
+                            }
+                            def bucket = dbBucket(dbName)
+                            if (bucket != null) {
+                                def dbNode  = ensureMap(computeMap, bucket)
+                                def planDb  = ensureMap(dbNode, (selectedPlan ?: "UNKNOWN"))
+                                addMetric(planDb, "productCount", dbQty)
+                            }
+                        }
+
+                        // OS license packs per-OS (for license DMN if used)
+                        selectedOs.each { so ->
+                            String n; int q = 0
+                            if (so instanceof com.fasterxml.jackson.databind.JsonNode) {
+                                n = so.get("name")?.asText()
+                                q = toInt(so.get("quantity")?.asText())
+                            } else {
+                                n = so["name"]?.toString()
+                                q = toInt(so["quantity"])
+                            }
+                            def osForItem = osKeyFromOsName(n)
+                            osSelectedPacks[osForItem] = ((osSelectedPacks[osForItem] ?: 0) as int) + q
+                        }
+
+                        // alias accumulators
+                        def agg = ensureAlias(osKey)
+                        agg.vpeHost.vCpu += rowVCpu
+                        agg.vpeHost.vRam += (baseVRam + addVRam)
+                        agg.vpeHost.qty  += qty
+                        if (isVpiPlan(selectedPlan)) {
+                            agg.vpi.vCpu += rowVCpu
+                            agg.vpi.vRam += (baseVRam + addVRam)
+                            agg.vpi.qty  += qty
+                        }
+                    }
+                }
+                break
+
+            // -------- network (lowercase) --------
+            case "network":
+                
+                products.each { p ->
+                    String productName =
+                        (p instanceof com.fasterxml.jackson.databind.JsonNode) ? p.get("product")?.asText()
+                                                                              : p["product"]?.toString()
+                    
+                    // Check for internet products only
+                    if (productName && productName.toUpperCase().contains("VPDC")) {
+                        hasNetworkItem = true
+                    }
+                    
+                    // Check for internet products only
+                    if (productName && productName.toUpperCase().contains("INTERNET")) {
+                        hasCloudInternet = true
+                    }
+                    
+                    List planRows =
+                        (p instanceof com.fasterxml.jackson.databind.JsonNode)
+                          ? (p.has("planRows") && p.get("planRows").isArray() ? p.get("planRows").toList() : [])
+                          : ((p["planRows"] instanceof Collection) ? (List)p["planRows"] : [])
+                    planRows.each { pr ->
+                        String selectedPlan; int qty = 0; List selectedAddOns = []
+                        if (pr instanceof com.fasterxml.jackson.databind.JsonNode) {
+                            selectedPlan = pr.get("selectedPlan")?.asText()
+                            qty = toInt(pr.get("quantity")?.asText())
+                            if (pr.has("selectedAddOns") && pr.get("selectedAddOns").isArray())
+                                selectedAddOns = pr.get("selectedAddOns").toList()
+                        } else {
+                            selectedPlan = pr["selectedPlan"]?.toString()
+                            qty = toInt(pr["quantity"])
+                            selectedAddOns = (pr["selectedAddOns"] instanceof Collection) ? (List)pr["selectedAddOns"] : []
+                        }
+                        def net = ensureMap(minMaxMap, "network")
+                        def pc  = ensureMap(net, "productCount")
+                        if (selectedPlan) addMetric(pc, selectedPlan, qty)
+                        selectedAddOns.each { ao ->
+                            String name; int aq = 0
+                            if (ao instanceof com.fasterxml.jackson.databind.JsonNode) {
+                                name = ao.get("name")?.asText()
+                                aq = toInt(ao.get("quantity")?.asText())
+                            } else {
+                                name = ao["name"]?.toString()
+                                aq = toInt(ao["quantity"])
+                            }
+                            if (name) addMetric(pc, name, aq)
+                        }
+                    }
+                }
+                break
+
+            // -------- storage (lowercase) --------
+            case "storage":
+                products.each { p ->
+                    String productName =
+                        (p instanceof com.fasterxml.jackson.databind.JsonNode) ? p.get("product")?.asText()
+                                                                              : p["product"]?.toString()
+                    List planRows =
+                        (p instanceof com.fasterxml.jackson.databind.JsonNode)
+                          ? (p.has("planRows") && p.get("planRows").isArray() ? p.get("planRows").toList() : [])
+                          : ((p["planRows"] instanceof Collection) ? (List)p["planRows"] : [])
+                    int totalQty = 0
+                    planRows.each { pr ->
+                        int qty = (pr instanceof com.fasterxml.jackson.databind.JsonNode)
+                                    ? (pr.get("quantity")?.asText()?.trim()?.isInteger() ? pr.get("quantity").asInt() : 0)
+                                    : (pr["quantity"]?.toString()?.trim()?.isInteger() ? pr["quantity"].toString().toInteger() : 0)
+                        totalQty += qty
+                    }
+                    def st = ensureMap(minMaxMap, "storage")
+                    def sz = ensureMap(st, "size")
+                    if (productName) addMetric(sz, productName, totalQty)  // <-- keep "NAS Storage" exactly
+                    // legacy vars (if used elsewhere)
+                    execution.setVariable("productPlan", productName)
+                    execution.setVariable("storageCount", totalQty)
+
+                    if(totalQty >= 50){
+                        hasStorage = true
+                    }
+                }
+                break
+
+            // -------- paas (simplified - no license computation) --------
+            case "paas":
+                if (products && products.size() > 0) {
+                    hasComputePaaS = true
+                }
+                ensureMap(minMaxMap, "paas")
+                products.each { p ->
+                    String productName =
+                        (p instanceof com.fasterxml.jackson.databind.JsonNode) ? p.get("product")?.asText()
+                                                                              : p["product"]?.toString()
+                    
+                    if (productName) {
+                        List planRows =
+                            (p instanceof com.fasterxml.jackson.databind.JsonNode)
+                              ? (p.has("planRows") && p.get("planRows").isArray() ? p.get("planRows").toList() : [])
+                              : ((p["planRows"] instanceof Collection) ? (List)p["planRows"] : [])
+                        
+                        planRows.each { pr ->
+                            String selectedPlan; int qty = 0
+                            boolean isMandatory = false
+                            
+                            if (pr instanceof com.fasterxml.jackson.databind.JsonNode) {
+                                selectedPlan = pr.get("selectedPlan")?.asText()
+                                qty = toInt(pr.get("quantity")?.asText())
+                                isMandatory = pr.get("isMandatory")?.asBoolean() ?: false
+                            } else {
+                                selectedPlan = pr["selectedPlan"]?.toString()
+                                qty = toInt(pr["quantity"])
+                                isMandatory = pr["isMandatory"] == true
+                            }
+                            
+                            println "🔍 PaaS product: ${productName}, plan: ${selectedPlan}, qty: ${qty}, mandatory: ${isMandatory}"
+                            
+                            // Antivirus calculation for Windows OS licenses in PaaS section
+                            if (productName == "WINDOWS-OS" && selectedPlan) {
+                                // Only VPI-HA-1vCPU-1GBvRAM requires antivirus (1 instance = 1 antivirus license)
+                                println "🔍 PaaS Antivirus check: plan='${selectedPlan}', qty=${qty}"
+                                if (selectedPlan == "VPI-HA-1vCPU-1GBvRAM") {
+                                    antivirusVpiVcpuCount += qty
+                                    println "🔍 PaaS: Added ${qty} Windows VPI-HA-1vCPU-1GBvRAM instances to antivirusVpiVcpuCount (total: ${antivirusVpiVcpuCount})"
+                                } else {
+                                    println "🔍 PaaS: Skipping antivirus calculation: plan='${selectedPlan}' (only VPI-HA-1vCPU-1GBvRAM needs antivirus)"
+                                }
+                            }
+                            
+                            // Add to PaaS quantity sum for selectedPlanNoOsType calculation
+                            paasQuantitySum += qty
+                            
+                            // Store in minMaxMap for validation/reporting purposes only
+                            def paasNode = ensureMap(minMaxMap, "paas")
+                            def productNode = ensureMap(paasNode, productName)
+                            if (selectedPlan) addMetric(productNode, selectedPlan, qty)
+                        }
+                    }
+                }
+                break
+            case "security":
+                ensureMap(minMaxMap, "security");
+                products.each { p ->
+                    String productName = (p instanceof com.fasterxml.jackson.databind.JsonNode ? p.get("subProduct")?.asText() : p["subProduct"]?.toString())
+                    println "🔍 Security: Processing product ${productName}"
+                    if (productName == "NGAV-EDR" || productName == "NGAV-PER-HOST") {
+                        List planRows = (p instanceof com.fasterxml.jackson.databind.JsonNode)
+                            ? (p.has("planRows") && p.get("planRows").isArray() ? p.get("planRows").toList() : [])
+                            : ((p["planRows"] instanceof Collection) ? (List)p["planRows"] : [])
+                        planRows.each { pr ->
+                            int qty = (pr instanceof com.fasterxml.jackson.databind.JsonNode)
+                                ? toInt(pr.get("quantity")?.asText())
+                                : toInt(pr["quantity"])
+                            ngavEdrQtySum += qty
+                            println "🔍 Security: Added ${qty} to ngavEdrQtySum from ${productName} (total now: ${ngavEdrQtySum})"
+                        }
+                    }
+                }
+                // ...existing code...
+                break
+            case "backup":                     ensureMap(minMaxMap, "backup");      break
+
+            // -------- dr tool → PowerOnPeriod source --------
+            case "dr tool":
+                products.each { p ->
+                    List planRows =
+                        (p instanceof com.fasterxml.jackson.databind.JsonNode)
+                          ? (p.has("planRows") && p.get("planRows").isArray() ? p.get("planRows").toList() : [])
+                          : ((p["planRows"] instanceof Collection) ? (List)p["planRows"] : [])
+                    planRows.each { pr ->
+                        def pov = (pr instanceof com.fasterxml.jackson.databind.JsonNode) ? pr.get("powerOnPeriod")?.asText()
+                                                                                          : pr["powerOnPeriod"]
+                        def val = toInt(pov)
+                        if (val > 0) drPowerOn = val
+                    }
+                }
+                break
+
+            default:
+                break
+        }
+    }
+
+    // Fan-out DR PowerOnPeriod to lowercase categories only
+    if (drPowerOn != null) {
+        ["compute","security","paas","backup"].each { cat ->
+            def node = ensureMap(minMaxMap, cat)
+            node["PowerOnPeriod"] = drPowerOn  // property name kept as originally used in DMN
+        }
+    }
+
+    // ---------- alias buckets in computeMap for legacy DMNs ----------
+    // COMMENTED OUT: Testing Option 1 - Remove alias aggregator since PaaS section handles all OS licenses
+    /*
+    aliasAgg.each { osKey, agg ->
+        def osNode = ensureMap(computeMap, osKey)
+        def vpe = ensureMap(osNode, "VPE-HOST")
+        addMetric(vpe, "vCpuCount", agg.vpeHost.vCpu as int)
+        addMetric(vpe, "vRamCount", agg.vpeHost.vRam as int)
+        addMetric(vpe, "computeCount", agg.vpeHost.qty as int)
+        vpe["socketValue"] = (vpe["socketValue"] ?: 0)
+        addMetric(vpe, "gosCount", 0); addMetric(vpe, "coreCount", 0)
+
+        def vpi = ensureMap(osNode, "VPI")
+        addMetric(vpi, "vCpuCount", agg.vpi.vCpu as int)
+        addMetric(vpi, "vRamCount", agg.vpi.vRam as int)
+        addMetric(vpi, "computeCount", agg.vpi.qty as int)
+        vpi["socketValue"] = (vpi["socketValue"] ?: 0)
+        addMetric(vpi, "gosCount", 0); addMetric(vpi, "coreCount", 0)
+    }
+    */
+
+    // ---------- publish ----------
+    // Set selectedPlanNoOsType based on PaaS vs Compute quantity sum comparison
+    boolean selectedPlanNoOsType = (paasQuantitySum < computeQuantitySum)
+
+    // 🔖 unique signature + tiny snapshot to verify lowercase categories
+    def mmuvSignature = "MMUV-2025-08-22-lowercase-v1"
+
+    execution.setVariable("computeMap", computeMap)
+    execution.setVariable("minMaxMap",  minMaxMap)
+
+    execution.setVariable("osVCpuTotals",    osVCpuTotals)
+    execution.setVariable("osSelectedPacks", osSelectedPacks)
+    execution.setVariable("windowsVCpuTotal",    (osVCpuTotals["windows"] ?: 0) as int)
+    execution.setVariable("windowsSelectedPacks",(osSelectedPacks["windows"] ?: 0) as int)
+
+    execution.setVariable("vCpuCount", totalVCpuCount)
+    execution.setVariable("vRamCount", totalVRamCount)
+
+    execution.setVariable("hasCompute", hasCompute)
+    execution.setVariable("hasComputePaaS", hasComputePaaS)
+    execution.setVariable("hasNetworkItem", hasNetworkItem)
+    execution.setVariable("hasCloudInternet", hasCloudInternet)
+    execution.setVariable("hasStorage", hasStorage)
+    
+    // Set antivirus variables at end, always present
+    execution.setVariable("ngavEdrQtySum", ngavEdrQtySum)
+    execution.setVariable("antivirusVpiVcpuCount", antivirusVpiVcpuCount)
+    execution.setVariable("subCondition", antivirusVpiVcpuCount == ngavEdrQtySum ? "equal" : "notEqual")
+    println "✅ subCondition: ${antivirusVpiVcpuCount == ngavEdrQtySum ? 'equal' : 'notEqual'} (${antivirusVpiVcpuCount} vs ${ngavEdrQtySum})"
+
+    execution.setVariable("selectedPlanNoOsType", selectedPlanNoOsType)
+    execution.setVariable("mmuvSignature", mmuvSignature)
+    execution.setVariable("mmuvSnapshotLower", [
+        signature: mmuvSignature,
+        network:  (minMaxMap["network"]  ?: [:]),
+        storage:  (minMaxMap["storage"]  ?: [:]),
+        compute:  (minMaxMap["compute"]  ?: [:]),
+        security: (minMaxMap["security"] ?: [:]),
+        paas:     (minMaxMap["paas"]     ?: [:]),
+        backup:   (minMaxMap["backup"]   ?: [:])
+    ])
+
+    println "✅ minMaxMap(lowercase): ${minMaxMap}"
+    println "🔖 mmuvSignature=${mmuvSignature}"
+    println "🔖 computeMap=${computeMap}"
+    println "🔍 FINAL computeMap Structure:"
+    computeMap.each { osKey, osMap ->
+        println "🔍   OS: ${osKey}"
+        osMap.each { productType, productMap ->
+            println "🔍     ProductType: ${productType}"
+            productMap.each { metricType, value ->
+                println "🔍       ${metricType}: ${value}"
+            }
+        }
+    }
+    println "✅ ngavEdrQtySum(ngavEdrQtySum): ${ngavEdrQtySum}"
+    println "✅ antivirusVpiVcpuCount: ${antivirusVpiVcpuCount}"
+    println "🔄 Antivirus Comparison: antivirusVpiVcpuCount(${antivirusVpiVcpuCount}) vs ngavEdrQtySum(${ngavEdrQtySum})"
+    println "✅ antivirusVpiVcpuCount(antivirusVpiVcpuCount): ${antivirusVpiVcpuCount}"
+    println "📊 computeQuantitySum: ${computeQuantitySum}, paasQuantitySum: ${paasQuantitySum}"
+    println "📊 selectedPlanNoOsType: ${selectedPlanNoOsType} (paas < compute: ${paasQuantitySum < computeQuantitySum})"
+    println "📊 hasComputePaaS: ${hasComputePaaS}"
+
+} catch (Exception e) {
+    println "❌ Error in script: ${e.message}"
+    e.printStackTrace()
+}]]></script>
+    </scriptTask>
+    <parallelGateway id="sid-4BC004DE-449F-4B76-9919-1EA86C79E36C"></parallelGateway>
+    <endEvent id="sid-BC905033-E93F-4800-BA5E-F2EC5AC89736"></endEvent>
+    <scriptTask id="updateResults" name="Update Results" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <script><![CDATA[try {
+    def result = [:]
+
+    // Collect the decision outputs you care about
+    result["licenseCount"] = execution.getVariable("licenseCount") ?: 0
+    result["validations"]  = execution.getVariable("maxMinUnitValidation") ?: []
+    result["checks"]       = execution.getVariable("conditionalValidation") ?: []
+
+    // Add recommendation logic
+    def paasQuantity = execution.getVariable("paasQuantity") ?: 0
+    def licenseCount = result["licenseCount"]
+
+    if (paasQuantity != licenseCount) {
+        result["recommendation"] = "Change OS to ${licenseCount}"
+    } else {
+        result["recommendation"] = "License count is sufficient"
+    }
+
+    // Save back into one variable
+    execution.setVariable("dmnResult", result)
+
+    println "✅ Final dmnResult = " + result
+} catch (Exception e) {
+    println "Error building dmnResult: ${e.message}"
+    e.printStackTrace()
+}]]></script>
+    </scriptTask>
+    <parallelGateway id="sid-B13EEA14-8588-4F5B-A82B-11CCEFFCB2B0"></parallelGateway>
+    <serviceTask id="policyConstants" name="Policy Constants" flowable:type="dmn">
+      <extensionElements>
+        <flowable:field name="decisionTableReferenceKey">
+          <flowable:string><![CDATA[policyConstants]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="decisionTaskThrowErrorOnNoHits">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="fallbackToDefaultTenant">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="sameDeployment">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:decisionReferenceType xmlns:flowable="http://flowable.org/bpmn"><![CDATA[decisionService]]></flowable:decisionReferenceType>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="allLicenseComputationDMN" name="Call license computation DMN" flowable:type="dmn">
+      <extensionElements>
+        <flowable:field name="decisionTableReferenceKey">
+          <flowable:string><![CDATA[licenseComputation]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="decisionTaskThrowErrorOnNoHits">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="fallbackToDefaultTenant">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="sameDeployment">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:decisionReferenceType xmlns:flowable="http://flowable.org/bpmn"><![CDATA[decisionService]]></flowable:decisionReferenceType>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="callAntivirusComputationDMN" name="Call antivirus computation DMN" flowable:type="dmn">
+      <extensionElements>
+        <flowable:field name="decisionTableReferenceKey">
+          <flowable:string><![CDATA[antivirusComputation]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="decisionTaskThrowErrorOnNoHits">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="fallbackToDefaultTenant">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="sameDeployment">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:decisionReferenceType xmlns:flowable="http://flowable.org/bpmn"><![CDATA[decisionService]]></flowable:decisionReferenceType>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="callMandatoryComputationDMN" name="Call mandatory item computation DMN" flowable:type="dmn">
+      <extensionElements>
+        <flowable:field name="decisionTableReferenceKey">
+          <flowable:string><![CDATA[mandatoryItemsValidation]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="decisionTaskThrowErrorOnNoHits">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="fallbackToDefaultTenant">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="sameDeployment">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:decisionReferenceType xmlns:flowable="http://flowable.org/bpmn"><![CDATA[decisionService]]></flowable:decisionReferenceType>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="callMaxMinComputationDMN" name="Call max/min computation DMN" flowable:type="dmn">
+      <extensionElements>
+        <flowable:field name="decisionTableReferenceKey">
+          <flowable:string><![CDATA[maxMinUnitValidation]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="decisionTaskThrowErrorOnNoHits">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="fallbackToDefaultTenant">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="sameDeployment">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:decisionReferenceType xmlns:flowable="http://flowable.org/bpmn"><![CDATA[decisionService]]></flowable:decisionReferenceType>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="callConditionalValidationDMN" name="Call conditional validation DMN" flowable:type="dmn">
+      <extensionElements>
+        <flowable:field name="decisionTableReferenceKey">
+          <flowable:string><![CDATA[conditionalValidation]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="decisionTaskThrowErrorOnNoHits">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="fallbackToDefaultTenant">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="sameDeployment">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:decisionReferenceType xmlns:flowable="http://flowable.org/bpmn"><![CDATA[decisionService]]></flowable:decisionReferenceType>
+      </extensionElements>
+    </serviceTask>
+    <sequenceFlow id="sid-BCE0ECFD-9BBC-4DC6-B457-B63836441DD2" sourceRef="startEvent1" targetRef="extractSummary"></sequenceFlow>
+    <sequenceFlow id="sid-C2E3470E-2471-4955-A0BF-E4B3D7454811" sourceRef="extractSummary" targetRef="policyConstants"></sequenceFlow>
+    <sequenceFlow id="sid-5A737ACF-CE4A-466D-B2C2-006B47EA03D6" sourceRef="sid-4BC004DE-449F-4B76-9919-1EA86C79E36C" targetRef="allLicenseComputationDMN"></sequenceFlow>
+    <sequenceFlow id="sid-369B6A65-86E7-494D-918E-7893721FDF80" sourceRef="sid-4BC004DE-449F-4B76-9919-1EA86C79E36C" targetRef="callAntivirusComputationDMN"></sequenceFlow>
+    <sequenceFlow id="sid-58735FEB-732F-4D52-9C7E-795516475BAE" sourceRef="sid-4BC004DE-449F-4B76-9919-1EA86C79E36C" targetRef="callMandatoryComputationDMN"></sequenceFlow>
+    <sequenceFlow id="sid-A50999B3-9D06-4612-97E4-2074257EC78F" sourceRef="sid-4BC004DE-449F-4B76-9919-1EA86C79E36C" targetRef="callMaxMinComputationDMN"></sequenceFlow>
+    <sequenceFlow id="sid-38504BA9-8E6F-4324-A0D7-D9274305BCBD" sourceRef="sid-4BC004DE-449F-4B76-9919-1EA86C79E36C" targetRef="callConditionalValidationDMN"></sequenceFlow>
+    <sequenceFlow id="sid-C1998943-01C6-4680-9463-1963492F9D88" sourceRef="updateResults" targetRef="sid-BC905033-E93F-4800-BA5E-F2EC5AC89736"></sequenceFlow>
+    <sequenceFlow id="sid-F5588549-F921-4CFF-8525-23C185AF669E" sourceRef="sid-B13EEA14-8588-4F5B-A82B-11CCEFFCB2B0" targetRef="updateResults"></sequenceFlow>
+    <sequenceFlow id="sid-1324E8A1-A754-4047-9DC8-D6E51DF244A6" sourceRef="allLicenseComputationDMN" targetRef="sid-B13EEA14-8588-4F5B-A82B-11CCEFFCB2B0"></sequenceFlow>
+    <sequenceFlow id="sid-39EDBE03-35D8-4AA3-AE97-A2C7AE7372CF" sourceRef="callAntivirusComputationDMN" targetRef="sid-B13EEA14-8588-4F5B-A82B-11CCEFFCB2B0"></sequenceFlow>
+    <sequenceFlow id="sid-C435A51D-C0A8-417F-A085-A309F2572390" sourceRef="callMaxMinComputationDMN" targetRef="sid-B13EEA14-8588-4F5B-A82B-11CCEFFCB2B0"></sequenceFlow>
+    <sequenceFlow id="sid-86D251E3-7B6F-4230-A716-FE3259C1642A" sourceRef="callConditionalValidationDMN" targetRef="sid-B13EEA14-8588-4F5B-A82B-11CCEFFCB2B0"></sequenceFlow>
+    <sequenceFlow id="sid-82249CAD-8526-4489-96DE-017AE3A41BFC" sourceRef="policyConstants" targetRef="sid-4BC004DE-449F-4B76-9919-1EA86C79E36C"></sequenceFlow>
+    <sequenceFlow id="sid-892AEDE3-6AD3-4D87-BF1A-56279A08E618" sourceRef="callMandatoryComputationDMN" targetRef="sid-B13EEA14-8588-4F5B-A82B-11CCEFFCB2B0"></sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Collaboration">
+    <bpmndi:BPMNPlane bpmnElement="Collaboration" id="BPMNPlane_Collaboration">
+      <bpmndi:BPMNShape bpmnElement="sid-B11FEDFD-3A25-4B5B-B69B-80219FC57A05" id="BPMNShape_sid-B11FEDFD-3A25-4B5B-B69B-80219FC57A05">
+        <omgdc:Bounds height="1500.0" width="600.0" x="284.99999547004734" y="14.999999761581435"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-091D3018-17E5-4867-A03F-11824972F8C1" id="BPMNShape_sid-091D3018-17E5-4867-A03F-11824972F8C1">
+        <omgdc:Bounds height="321.34072465451766" width="570.0" x="314.99999547004734" y="14.999999761581435"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="startEvent1" id="BPMNShape_startEvent1">
+        <omgdc:Bounds height="30.0" width="30.0" x="374.99997083346364" y="58.9999971210959"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="extractSummary" id="BPMNShape_extractSummary">
+        <omgdc:Bounds height="80.00000000000001" width="100.0" x="482.58331202931095" y="33.9999971210959"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-4BC004DE-449F-4B76-9919-1EA86C79E36C" id="BPMNShape_sid-4BC004DE-449F-4B76-9919-1EA86C79E36C">
+        <omgdc:Bounds height="39.999999999999986" width="40.0" x="369.9999649524729" y="209.99999666214018"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-BC905033-E93F-4800-BA5E-F2EC5AC89736" id="BPMNShape_sid-BC905033-E93F-4800-BA5E-F2EC5AC89736">
+        <omgdc:Bounds height="27.999999999999993" width="28.0" x="809.9999939650297" y="59.999998599290926"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="updateResults" id="BPMNShape_updateResults">
+        <omgdc:Bounds height="79.99999999999999" width="100.0" x="644.9999897480019" y="189.99999072154407"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-B13EEA14-8588-4F5B-A82B-11CCEFFCB2B0" id="BPMNShape_sid-B13EEA14-8588-4F5B-A82B-11CCEFFCB2B0">
+        <omgdc:Bounds height="40.000000000000014" width="40.0" x="803.999987974763" y="209.9999937415124"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="policyConstants" id="BPMNShape_policyConstants">
+        <omgdc:Bounds height="80.00000000000001" width="100.0" x="482.583312029311" y="189.99998770157578"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-6AFBED9A-682E-4930-819C-4CAD42F3F4E4" id="BPMNShape_sid-6AFBED9A-682E-4930-819C-4CAD42F3F4E4">
+        <omgdc:Bounds height="231.36532320180333" width="570.0" x="314.99999547004734" y="336.3407244160991"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="allLicenseComputationDMN" id="BPMNShape_allLicenseComputationDMN">
+        <omgdc:Bounds height="80.0" width="100.0" x="539.9999914169318" y="389.9999938011174"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-DC1BCC98-125B-47E5-A20E-4D9C34A0CA86" id="BPMNShape_sid-DC1BCC98-125B-47E5-A20E-4D9C34A0CA86">
+        <omgdc:Bounds height="197.2939521436789" width="570.0" x="314.99999547004734" y="567.7060476179024"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="callAntivirusComputationDMN" id="BPMNShape_callAntivirusComputationDMN">
+        <omgdc:Bounds height="80.0" width="100.0" x="549.9999790787706" y="639.1666117289868"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-140479A0-6443-49F0-BE06-E6495924634E" id="BPMNShape_sid-140479A0-6443-49F0-BE06-E6495924634E">
+        <omgdc:Bounds height="250.0" width="570.0" x="314.99999547004734" y="764.9999997615813"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="callMandatoryComputationDMN" id="BPMNShape_callMandatoryComputationDMN">
+        <omgdc:Bounds height="80.0" width="100.0" x="554.9999911785133" y="849.9999862511962"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-438D1801-1320-4B15-BE9F-D1DD2AA8530B" id="BPMNShape_sid-438D1801-1320-4B15-BE9F-D1DD2AA8530B">
+        <omgdc:Bounds height="250.0000000000001" width="570.0" x="314.99999547004734" y="1014.9999997615813"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="callMaxMinComputationDMN" id="BPMNShape_callMaxMinComputationDMN">
+        <omgdc:Bounds height="80.0" width="100.0" x="569.9999909400947" y="1109.9999823570265"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-1E8AFA32-387E-41A2-BC29-8131F6CD3FD9" id="BPMNShape_sid-1E8AFA32-387E-41A2-BC29-8131F6CD3FD9">
+        <omgdc:Bounds height="250.0" width="570.0" x="314.99999547004734" y="1264.9999997615814"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="callConditionalValidationDMN" id="BPMNShape_callConditionalValidationDMN">
+        <omgdc:Bounds height="80.0" width="100.0" x="569.9999818801895" y="1379.999956130985"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="sid-C435A51D-C0A8-417F-A085-A309F2572390" id="BPMNEdge_sid-C435A51D-C0A8-417F-A085-A309F2572390" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.000000000000007">
+        <omgdi:waypoint x="669.9499909400946" y="1149.9999823570265"></omgdi:waypoint>
+        <omgdi:waypoint x="823.0" y="1149.9999823570265"></omgdi:waypoint>
+        <omgdi:waypoint x="823.9782727087438" y="249.92267549282872"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-BCE0ECFD-9BBC-4DC6-B457-B63836441DD2" id="BPMNEdge_sid-BCE0ECFD-9BBC-4DC6-B457-B63836441DD2" flowable:sourceDockerX="15.0" flowable:sourceDockerY="15.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.00000000000001">
+        <omgdi:waypoint x="404.94996993452725" y="73.9999971210959"></omgdi:waypoint>
+        <omgdi:waypoint x="482.5833120292868" y="73.9999971210959"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-C2E3470E-2471-4955-A0BF-E4B3D7454811" id="BPMNEdge_sid-C2E3470E-2471-4955-A0BF-E4B3D7454811" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.00000000000001" flowable:targetDockerX="50.000000000000114" flowable:targetDockerY="1.0">
+        <omgdi:waypoint x="532.5833120293111" y="113.94999712109592"></omgdi:waypoint>
+        <omgdi:waypoint x="532.5833120293112" y="189.99998770157578"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-38504BA9-8E6F-4324-A0D7-D9274305BCBD" id="BPMNEdge_sid-38504BA9-8E6F-4324-A0D7-D9274305BCBD" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.000000000000007" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="389.9999649524729" y="249.94915779240907"></omgdi:waypoint>
+        <omgdi:waypoint x="389.9999649524729" y="1419.0"></omgdi:waypoint>
+        <omgdi:waypoint x="569.9999818801787" y="1419.782574379379"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-82249CAD-8526-4489-96DE-017AE3A41BFC" id="BPMNEdge_sid-82249CAD-8526-4489-96DE-017AE3A41BFC" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="482.5833118217406" y="229.9999908406534"></omgdi:waypoint>
+        <omgdi:waypoint x="409.90693192750996" y="229.99999540525235"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-C1998943-01C6-4680-9463-1963492F9D88" id="BPMNEdge_sid-C1998943-01C6-4680-9463-1963492F9D88" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.00000000000001" flowable:targetDockerX="14.0" flowable:targetDockerY="13.999999999999996">
+        <omgdi:waypoint x="694.9999897480019" y="189.99999072154407"></omgdi:waypoint>
+        <omgdi:waypoint x="694.9999897480019" y="73.0"></omgdi:waypoint>
+        <omgdi:waypoint x="810.0001385750808" y="73.8914748162694"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-A50999B3-9D06-4612-97E4-2074257EC78F" id="BPMNEdge_sid-A50999B3-9D06-4612-97E4-2074257EC78F" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.000000000000007" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="389.9999649524729" y="249.94891254083208"></omgdi:waypoint>
+        <omgdi:waypoint x="389.9999649524729" y="1149.9999823570265"></omgdi:waypoint>
+        <omgdi:waypoint x="569.9999909400947" y="1149.9999823570265"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-58735FEB-732F-4D52-9C7E-795516475BAE" id="BPMNEdge_sid-58735FEB-732F-4D52-9C7E-795516475BAE" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.000000000000007" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="389.9999649524729" y="249.94848323474685"></omgdi:waypoint>
+        <omgdi:waypoint x="389.9999649524729" y="889.0"></omgdi:waypoint>
+        <omgdi:waypoint x="554.9999911785133" y="889.767431337425"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-5A737ACF-CE4A-466D-B2C2-006B47EA03D6" id="BPMNEdge_sid-5A737ACF-CE4A-466D-B2C2-006B47EA03D6" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.000000000000007" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="389.9999649524729" y="249.94501165457262"></omgdi:waypoint>
+        <omgdi:waypoint x="389.9999649524729" y="429.9999938011174"></omgdi:waypoint>
+        <omgdi:waypoint x="539.9999914169318" y="429.9999938011174"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-F5588549-F921-4CFF-8525-23C185AF669E" id="BPMNEdge_sid-F5588549-F921-4CFF-8525-23C185AF669E" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.000000000000007" flowable:targetDockerX="50.0" flowable:targetDockerY="40.00000000000001">
+        <omgdi:waypoint x="803.999987974763" y="229.99999327330028"></omgdi:waypoint>
+        <omgdi:waypoint x="744.9499895554785" y="229.9999918909039"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-892AEDE3-6AD3-4D87-BF1A-56279A08E618" id="BPMNEdge_sid-892AEDE3-6AD3-4D87-BF1A-56279A08E618" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.000000000000007">
+        <omgdi:waypoint x="654.9499911785032" y="889.7706316157073"></omgdi:waypoint>
+        <omgdi:waypoint x="823.0" y="889.0"></omgdi:waypoint>
+        <omgdi:waypoint x="823.9696853085964" y="249.9197668320112"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-369B6A65-86E7-494D-918E-7893721FDF80" id="BPMNEdge_sid-369B6A65-86E7-494D-918E-7893721FDF80" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.000000000000007" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="389.9999649524729" y="249.94777555327224"></omgdi:waypoint>
+        <omgdi:waypoint x="389.9999649524729" y="679.0"></omgdi:waypoint>
+        <omgdi:waypoint x="549.9999790787658" y="679.1269422723727"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-86D251E3-7B6F-4230-A716-FE3259C1642A" id="BPMNEdge_sid-86D251E3-7B6F-4230-A716-FE3259C1642A" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.000000000000007">
+        <omgdi:waypoint x="669.9499818801435" y="1419.7536615394263"></omgdi:waypoint>
+        <omgdi:waypoint x="823.0" y="1419.0"></omgdi:waypoint>
+        <omgdi:waypoint x="823.9831814540972" y="249.91753920912612"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-1324E8A1-A754-4047-9DC8-D6E51DF244A6" id="BPMNEdge_sid-1324E8A1-A754-4047-9DC8-D6E51DF244A6" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.000000000000007">
+        <omgdi:waypoint x="639.949991416634" y="429.9999938011174"></omgdi:waypoint>
+        <omgdi:waypoint x="824.0" y="429.9999938011174"></omgdi:waypoint>
+        <omgdi:waypoint x="823.9999891742802" y="249.9049575296018"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-39EDBE03-35D8-4AA3-AE97-A2C7AE7372CF" id="BPMNEdge_sid-39EDBE03-35D8-4AA3-AE97-A2C7AE7372CF" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.000000000000007">
+        <omgdi:waypoint x="649.9499790787354" y="679.1292548425843"></omgdi:waypoint>
+        <omgdi:waypoint x="823.0" y="679.0"></omgdi:waypoint>
+        <omgdi:waypoint x="823.955544064204" y="249.9056609407298"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

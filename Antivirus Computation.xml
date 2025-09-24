@@ -1,0 +1,141 @@
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_144b043b-8e25-11f0-a067-027b69fc2adf" name="Antivirus Computation" namespace="http://www.flowable.org/dmn" exporter="Flowable Open Source Modeler" exporterVersion="6.8.1">
+  <decision id="antivirusComputation" name="Antivirus Computation">
+    <decisionTable id="decisionTable_627853bb-9254-4558-af7e-ed7b0c4697c2" hitPolicy="COLLECT">
+      <input label="antivirusVpiVcpuCount">
+        <inputExpression id="inputExpression_4e0da86c-0bc6-4d2a-b948-1016e5e61c72" typeRef="number">
+          <text>antivirusVpiVcpuCount</text>
+        </inputExpression>
+      </input>
+      <input label="ngavEdrQtySum">
+        <inputExpression id="inputExpression_7c8de69b-5abb-4a0a-8168-887e086d0115" typeRef="number">
+          <text>ngavEdrQtySum</text>
+        </inputExpression>
+      </input>
+      <input label="Sub Condition">
+        <inputExpression id="inputExpression_18a172af-653d-4e51-b9d0-36c1075c59d8" typeRef="string">
+          <text>subCondition</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_5a2260ca-34e0-44b1-a739-7817ba1c1a89" label="isAntivirusNeeded" name="isAntivirusNeeded" typeRef="boolean"></output>
+      <output id="outputExpression_563f2838-9a97-4ff9-8c9e-0961a3d708a0" label="message" name="message" typeRef="string"></output>
+      <output id="outputExpression_5abb5c77-9082-4958-9a50-2f4e5739fc04" label="severity" name="severity" typeRef="string"></output>
+      <output id="outputExpression_598fa0bf-2f9e-4c3b-8595-cac26fbe3feb" label="antivirusCount" name="antivirusCount" typeRef="number"></output>
+      <rule>
+        <inputEntry id="inputEntry_4e0da86c-0bc6-4d2a-b948-1016e5e61c72_1">
+          <text><![CDATA[> 0]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_7c8de69b-5abb-4a0a-8168-887e086d0115_1">
+          <text><![CDATA[> 0]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_18a172af-653d-4e51-b9d0-36c1075c59d8_1">
+          <text><![CDATA[${antivirusVpiVcpuCount == ngavEdrQtySum}]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_5a2260ca-34e0-44b1-a739-7817ba1c1a89_1">
+          <text><![CDATA[true]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_563f2838-9a97-4ff9-8c9e-0961a3d708a0_1">
+          <text><![CDATA["valid antivirus count"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5abb5c77-9082-4958-9a50-2f4e5739fc04_1">
+          <text><![CDATA["success"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_598fa0bf-2f9e-4c3b-8595-cac26fbe3feb_1">
+          <text><![CDATA[${antivirusVpiVcpuCount}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_4e0da86c-0bc6-4d2a-b948-1016e5e61c72_2">
+          <text><![CDATA[> 0]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_7c8de69b-5abb-4a0a-8168-887e086d0115_2">
+          <text><![CDATA[> 0]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_18a172af-653d-4e51-b9d0-36c1075c59d8_2">
+          <text><![CDATA[${antivirusVpiVcpuCount != ngavEdrQtySum}]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_5a2260ca-34e0-44b1-a739-7817ba1c1a89_2">
+          <text><![CDATA[true]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_563f2838-9a97-4ff9-8c9e-0961a3d708a0_2">
+          <text><![CDATA[${'Should add extra '.concat((antivirusVpiVcpuCount - ngavEdrQtySum).toString()) . concat(' antivirus license(s).')}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5abb5c77-9082-4958-9a50-2f4e5739fc04_2">
+          <text><![CDATA["error"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_598fa0bf-2f9e-4c3b-8595-cac26fbe3feb_2">
+          <text><![CDATA[${antivirusVpiVcpuCount}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_4e0da86c-0bc6-4d2a-b948-1016e5e61c72_3">
+          <text><![CDATA[> 0]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_7c8de69b-5abb-4a0a-8168-887e086d0115_3">
+          <text><![CDATA[== 0]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_18a172af-653d-4e51-b9d0-36c1075c59d8_3">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_5a2260ca-34e0-44b1-a739-7817ba1c1a89_3">
+          <text><![CDATA[true]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_563f2838-9a97-4ff9-8c9e-0961a3d708a0_3">
+          <text><![CDATA["Should add required antivirus"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5abb5c77-9082-4958-9a50-2f4e5739fc04_3">
+          <text><![CDATA["error"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_598fa0bf-2f9e-4c3b-8595-cac26fbe3feb_3">
+          <text><![CDATA[${antivirusVpiVcpuCount}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_4e0da86c-0bc6-4d2a-b948-1016e5e61c72_4">
+          <text><![CDATA[== 0]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_7c8de69b-5abb-4a0a-8168-887e086d0115_4">
+          <text><![CDATA[> 0]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_18a172af-653d-4e51-b9d0-36c1075c59d8_4">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_5a2260ca-34e0-44b1-a739-7817ba1c1a89_4">
+          <text><![CDATA[false]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_563f2838-9a97-4ff9-8c9e-0961a3d708a0_4">
+          <text><![CDATA["there is no need of antivirus"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5abb5c77-9082-4958-9a50-2f4e5739fc04_4">
+          <text><![CDATA["error"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_598fa0bf-2f9e-4c3b-8595-cac26fbe3feb_4">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_4e0da86c-0bc6-4d2a-b948-1016e5e61c72_5">
+          <text><![CDATA[== 0]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_7c8de69b-5abb-4a0a-8168-887e086d0115_5">
+          <text><![CDATA[== 0]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_18a172af-653d-4e51-b9d0-36c1075c59d8_5">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_5a2260ca-34e0-44b1-a739-7817ba1c1a89_5">
+          <text><![CDATA[false]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_563f2838-9a97-4ff9-8c9e-0961a3d708a0_5">
+          <text><![CDATA["there is no need of antivirus"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5abb5c77-9082-4958-9a50-2f4e5739fc04_5">
+          <text><![CDATA["success"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_598fa0bf-2f9e-4c3b-8595-cac26fbe3feb_5">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

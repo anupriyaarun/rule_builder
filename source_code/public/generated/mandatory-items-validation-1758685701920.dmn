@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" 
+  xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" 
+  xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" 
+  xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/"
+  id="definition_1758685701920" 
+  name="Mandatory Items Validation" 
+  namespace="http://www.flowable.org/dmn"
+  exporter="Dynamic Rule Builder"
+  exporterVersion="1.0.0">
+  
+  <decision id="mandatoryItemsValidation" name="Mandatory Items Validation">
+    <decisionTable id="decisionTable_1758685701920" hitPolicy="COLLECT">
+      <input label="Order Type">
+        <inputExpression id="input_orderType" typeRef="string">
+          <text>orderType</text>
+        </inputExpression>
+      </input>
+      <input label="Has  Cloud Internet">
+        <inputExpression id="input_hasCloudInternet" typeRef="boolean">
+          <text>hasCloudInternet</text>
+        </inputExpression>
+      </input>
+      <output id="output_isValid" label="Is Valid" name="isValid" typeRef="boolean"></output>
+      <output id="output_result" label="Result" name="result" typeRef="string"></output>
+      <rule>
+        <inputEntry id="entry_orderType_hasCloudInternet">
+          <text><![CDATA[== "new"]]></text>
+        </inputEntry>
+        <inputEntry id="entry_hasCloudInternet_false">
+          <text><![CDATA[== false]]></text>
+        </inputEntry>
+        <outputEntry id="output_invalid_hasCloudInternet">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="output_message_hasCloudInternet">
+          <text>"Network is mandatory for new orders"</text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="entry_orderType_success">
+          <text><![CDATA[== "new"]]></text>
+        </inputEntry>
+        <inputEntry id="entry_hasCloudInternet_true">
+          <text><![CDATA[== true]]></text>
+        </inputEntry>
+        <outputEntry id="output_valid_success">
+          <text>true</text>
+        </outputEntry>
+        <outputEntry id="output_message_success">
+          <text>"All mandatory items are present."</text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="entry_orderType_pass">
+          <text><![CDATA[!= "new"]]></text>
+        </inputEntry>
+        <inputEntry id="entry_any_1758685701920_0.5062740698457838">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="output_valid_pass">
+          <text>true</text>
+        </outputEntry>
+        <outputEntry id="output_result_pass">
+          <text>""</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

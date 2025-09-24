@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_1758675056395" name="BOM Validation Rules" namespace="http://www.flowable.org/dmn" exporter="Rule Builder" exporterVersion="1.0.0">
+  <decision id="decision_mandatory_6c09add7-3c0e-435c-bc3a-7d5046186294" name="Mandatory Items Validation">
+    <decisionTable id="decisionTable_decision_mandatory_6c09add7-3c0e-435c-bc3a-7d5046186294" hitPolicy="COLLECT">
+      <input label="Order Type">
+        <inputExpression id="inputExpression_input_orderType" typeRef="string">
+          <text>orderType</text>
+        </inputExpression>
+      </input>
+      <input label="Network">
+        <inputExpression id="inputExpression_input_vpdc_network" typeRef="string">
+          <text>vpdc.network</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_output_valid" label="Is Valid" name="isValid" typeRef="boolean"/>
+      <output id="outputExpression_output_message" label="Message" name="message" typeRef="string"/>
+      <output id="outputExpression_output_severity" label="Severity" name="severity" typeRef="string"/>
+      <rule>
+        <inputEntry id="inputEntry_input_orderType_rule_1">
+          <text>"new"</text>
+        </inputEntry>
+        <inputEntry id="inputEntry_input_vpdc_network_rule_1">
+          <text>"true"</text>
+        </inputEntry>
+        <outputEntry id="outputEntry_output_valid_rule_1">
+          <text>"-"</text>
+        </outputEntry>
+        <outputEntry id="outputEntry_output_message_rule_1">
+          <text>"Network is mandatory"</text>
+        </outputEntry>
+        <outputEntry id="outputEntry_output_severity_rule_1">
+          <text>"-"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI/>
+</definitions>

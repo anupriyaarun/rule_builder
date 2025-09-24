@@ -1,0 +1,508 @@
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_7e1bc5b4-8efb-11f0-a067-027b69fc2adf" name="License Computation" namespace="http://www.flowable.org/dmn" exporter="Flowable Open Source Modeler" exporterVersion="6.8.1">
+  <decision id="licenseComputation" name="License Computation">
+    <decisionTable id="decisionTable_8a0a6319-371d-430c-b701-0dec223b346d" hitPolicy="COLLECT">
+      <input label="Path available? (most checks)">
+        <inputExpression id="inputExpression_20e847e8-c7e0-48d7-8e78-80c92846e63d" typeRef="string">
+          <text>computeMap</text>
+        </inputExpression>
+      </input>
+      <input label="Metric / Range (only for RHEL VPI &amp; SUSE HANA specials)">
+        <inputExpression id="inputExpression_c50e0c17-b104-448c-9148-05996d881195" typeRef="string">
+          <text>computeMap</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e" label="os" name="os" typeRef="string"></output>
+      <output id="outputExpression_d5e02e93-cbd1-4da4-881b-9c49081c1e09" label="plan" name="plan" typeRef="string"></output>
+      <output id="outputExpression_2e2ea006-27e3-4092-982e-c931d2e3b191" label="licenseCount" name="licenseCount" typeRef="number"></output>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_1">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("windows") && computeMap["windows"] != null&& computeMap["windows"].containsKey("VPI") && computeMap["windows"]["VPI"] != null&& computeMap["windows"]["VPI"].containsKey("vCpuCount") && computeMap["windows"]["VPI"]["vCpuCount"] != null&& computeMap["windows"]["VPI"].containsKey("vCpuCount") && computeMap["windows"]["VPI"]["vCpuCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_1">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_1">
+          <text><![CDATA[${"WINDOWS"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_1">
+          <text><![CDATA[${"VPI"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_1">
+          <text><![CDATA[${ computeMap != null
+  && computeMap.containsKey("windows") && computeMap["windows"] != null
+  && computeMap["windows"].containsKey("VPI") && computeMap["windows"]["VPI"] != null
+  && computeMap["windows"]["VPI"].containsKey("vCpuCount") && computeMap["windows"]["VPI"]["vCpuCount"] != null
+  ? ( ((computeMap["windows"]["VPI"]["vCpuCount"] / 2).intValue())
+      + (((computeMap["windows"]["VPI"]["vCpuCount"] % 2) > 0) ? 1 : 0) )
+  : null }]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_2">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("windows") && computeMap["windows"] != null&& computeMap["windows"].containsKey("SAP-VPI") && computeMap["windows"]["SAP-VPI"] != null&& computeMap["windows"]["SAP-VPI"].containsKey("vCpuCount") && computeMap["windows"]["SAP-VPI"]["vCpuCount"] != null&& computeMap["windows"]["SAP-VPI"].containsKey("vCpuCount") && computeMap["windows"]["SAP-VPI"]["vCpuCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_2">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_2">
+          <text><![CDATA[${"WINDOWS"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_2">
+          <text><![CDATA[${"SAP-VPI"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_2">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("windows") && computeMap["windows"] != null&& computeMap["windows"].containsKey("SAP-VPI") && computeMap["windows"]["SAP-VPI"] != null&& computeMap["windows"]["SAP-VPI"].containsKey("vCpuCount") && computeMap["windows"]["SAP-VPI"]["vCpuCount"] > 0 ? (((computeMap["windows"]["SAP-VPI"]["vCpuCount"]) / 2).intValue() + (((computeMap["windows"]["SAP-VPI"]["vCpuCount"]) % 2) > 0 ? 1 : 0)) : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_3">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("windows") && computeMap["windows"] != null&& computeMap["windows"].containsKey("VPE-HOST") && computeMap["windows"]["VPE-HOST"] != null&& computeMap["windows"]["VPE-HOST"].containsKey("vCpuCount") && computeMap["windows"]["VPE-HOST"]["vCpuCount"] != null&& computeMap["windows"]["VPE-HOST"].containsKey("vCpuCount") && computeMap["windows"]["VPE-HOST"]["vCpuCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_3">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_3">
+          <text><![CDATA[${"WINDOWS"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_3">
+          <text><![CDATA[${"VPE-HOST"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_3">
+          <text><![CDATA[${ computeMap != null
+  && computeMap.containsKey("windows") && computeMap["windows"] != null
+  && computeMap["windows"].containsKey("VPE-HOST") && computeMap["windows"]["VPE-HOST"] != null
+  && computeMap["windows"]["VPE-HOST"].containsKey("vCpuCount") && computeMap["windows"]["VPE-HOST"]["vCpuCount"] != null
+  ? ( ((computeMap["windows"]["VPE-HOST"]["vCpuCount"] / 2).intValue())
+      + (((computeMap["windows"]["VPE-HOST"]["vCpuCount"] % 2) > 0) ? 1 : 0) )
+  : null }]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_4">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("windows") && computeMap["windows"] != null&& computeMap["windows"].containsKey("MDS") && computeMap["windows"]["MDS"] != null&& computeMap["windows"]["MDS"].containsKey("coreCount") && computeMap["windows"]["MDS"]["coreCount"] != null&& computeMap["windows"]["MDS"].containsKey("coreCount") && computeMap["windows"]["MDS"]["coreCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_4">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_4">
+          <text><![CDATA[${"WINDOWS"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_4">
+          <text><![CDATA[${"MDS"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_4">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("windows") && computeMap["windows"] != null&& computeMap["windows"].containsKey("MDS") && computeMap["windows"]["MDS"] != null&& computeMap["windows"]["MDS"].containsKey("coreCount") && computeMap["windows"]["MDS"]["coreCount"] > 0 ? (((computeMap["windows"]["MDS"]["coreCount"]) / 2).intValue() + (((computeMap["windows"]["MDS"]["coreCount"]) % 2) > 0 ? 1 : 0)) : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_5">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("windows") && computeMap["windows"] != null&& computeMap["windows"].containsKey("VPE-HOST") && computeMap["windows"]["VPE-HOST"] != null&& computeMap["windows"]["VPE-HOST"].containsKey("coreCount") && computeMap["windows"]["VPE-HOST"]["coreCount"] != null&& computeMap["windows"]["VPE-HOST"].containsKey("coreCount") && computeMap["windows"]["VPE-HOST"]["coreCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_5">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_5">
+          <text><![CDATA[${"WINDOWS"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_5">
+          <text><![CDATA[${"VPE-HOST"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_5">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("windows") && computeMap["windows"] != null&& computeMap["windows"].containsKey("VPE-HOST") && computeMap["windows"]["VPE-HOST"] != null&& computeMap["windows"]["VPE-HOST"].containsKey("coreCount") && computeMap["windows"]["VPE-HOST"]["coreCount"] > 0 ? (((computeMap["windows"]["VPE-HOST"]["coreCount"]) / 2).intValue() + (((computeMap["windows"]["VPE-HOST"]["coreCount"]) % 2) > 0 ? 1 : 0)) : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_6">
+          <text><![CDATA[${ computeMap != null && computeMap.containsKey("entlnx") && computeMap["entlnx"] != null && computeMap["entlnx"].containsKey("VPI") && computeMap["entlnx"]["VPI"] != null && computeMap["entlnx"]["VPI"].containsKey("computeCount") && computeMap["entlnx"]["VPI"]["computeCount"] != null && computeMap["entlnx"]["VPI"]["computeCount"] > 0 }]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_6">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_6">
+          <text><![CDATA[${"ENTLNX"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_6">
+          <text><![CDATA[${"VPI"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_6">
+          <text><![CDATA[${ computeMap["entlnx"]["VPI"]["computeCount"] }]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_7">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("entlnx") && computeMap["entlnx"] != null&& computeMap["entlnx"].containsKey("MDS") && computeMap["entlnx"]["MDS"] != null&& computeMap["entlnx"]["MDS"].containsKey("computeCount") && computeMap["entlnx"]["MDS"]["computeCount"] != null&& computeMap["entlnx"]["MDS"].containsKey("computeCount") && computeMap["entlnx"]["MDS"]["computeCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_7">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_7">
+          <text><![CDATA[${"ENTLNX"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_7">
+          <text><![CDATA[${"MDS"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_7">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("entlnx") && computeMap["entlnx"] != null&& computeMap["entlnx"].containsKey("MDS") && computeMap["entlnx"]["MDS"] != null&& computeMap["entlnx"]["MDS"].containsKey("computeCount") && computeMap["entlnx"]["MDS"]["computeCount"] > 0 ? computeMap["entlnx"]["MDS"]["computeCount"] : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_8">
+          <text><![CDATA[${ computeMap != null && computeMap.containsKey("entlnx") && computeMap["entlnx"] != null && computeMap["entlnx"].containsKey("VPE-HOST") && computeMap["entlnx"]["VPE-HOST"] != null && computeMap["entlnx"]["VPE-HOST"].containsKey("computeCount") && computeMap["entlnx"]["VPE-HOST"]["computeCount"] != null && computeMap["entlnx"]["VPE-HOST"]["computeCount"] > 0 }]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_8">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_8">
+          <text><![CDATA[${"ENTLNX"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_8">
+          <text><![CDATA[${"VPE-HOST"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_8">
+          <text><![CDATA[${ computeMap["entlnx"]["VPE-HOST"]["computeCount"] }]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_9">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("rhel") && computeMap["rhel"] != null && computeMap["rhel"].containsKey("VPI") && computeMap["rhel"]["VPI"] != null && computeMap["rhel"]["VPI"].containsKey("vCpuCount") && computeMap["rhel"]["VPI"]["vCpuCount"] != null && computeMap["rhel"]["VPI"].containsKey("computeCount") && computeMap["rhel"]["VPI"]["computeCount"] != null && computeMap["rhel"]["VPI"]["computeCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_9">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("rhel") && computeMap["rhel"] != null && computeMap["rhel"].containsKey("VPI") && computeMap["rhel"]["VPI"] != null && computeMap["rhel"]["VPI"].containsKey("vCpuCount") && computeMap["rhel"]["VPI"]["vCpuCount"] != null && (computeMap["rhel"]["VPI"]["vCpuCount"] >= 1 && computeMap["rhel"]["VPI"]["vCpuCount"] <= 4)}]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_9">
+          <text><![CDATA[${"RHEL"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_9">
+          <text><![CDATA[${"VPI"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_9">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("rhel") && computeMap["rhel"] != null&& computeMap["rhel"].containsKey("VPI") && computeMap["rhel"]["VPI"] != null&& computeMap["rhel"]["VPI"].containsKey("computeCount") && computeMap["rhel"]["VPI"]["computeCount"] != null&& computeMap["rhel"]["VPI"].containsKey("vCpuCount") && computeMap["rhel"]["VPI"]["vCpuCount"] > 0 ? (computeMap["rhel"]["VPI"]["computeCount"] * ((((computeMap["rhel"]["VPI"]["vCpuCount"]) / (computeMap["rhel"]["VPI"]["computeCount"])) / 4).intValue() + ((((computeMap["rhel"]["VPI"]["vCpuCount"]) / (computeMap["rhel"]["VPI"]["computeCount"])) % 4) > 0 ? 1 : 0))) : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_10">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("rhel") && computeMap["rhel"] != null && computeMap["rhel"].containsKey("VPI") && computeMap["rhel"]["VPI"] != null && computeMap["rhel"]["VPI"].containsKey("vCpuCount") && computeMap["rhel"]["VPI"]["vCpuCount"] != null && computeMap["rhel"]["VPI"].containsKey("computeCount") && computeMap["rhel"]["VPI"]["computeCount"] != null && computeMap["rhel"]["VPI"]["computeCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_10">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("rhel") && computeMap["rhel"] != null && computeMap["rhel"].containsKey("VPI") && computeMap["rhel"]["VPI"] != null && computeMap["rhel"]["VPI"].containsKey("vCpuCount") && computeMap["rhel"]["VPI"]["vCpuCount"] != null && (computeMap["rhel"]["VPI"]["vCpuCount"] == 5)}]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_10">
+          <text><![CDATA[${"RHEL"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_10">
+          <text><![CDATA[${"VPI"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_10">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("rhel") && computeMap["rhel"] != null&& computeMap["rhel"].containsKey("VPI") && computeMap["rhel"]["VPI"] != null&& computeMap["rhel"]["VPI"].containsKey("computeCount") && computeMap["rhel"]["VPI"]["computeCount"] != null&& computeMap["rhel"]["VPI"].containsKey("vCpuCount") && computeMap["rhel"]["VPI"]["vCpuCount"] > 0 ? (computeMap["rhel"]["VPI"]["computeCount"] * ((((computeMap["rhel"]["VPI"]["vCpuCount"]) / (computeMap["rhel"]["VPI"]["computeCount"])) / 5).intValue() + ((((computeMap["rhel"]["VPI"]["vCpuCount"]) / (computeMap["rhel"]["VPI"]["computeCount"])) % 5) > 0 ? 1 : 0))) : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_11">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("rhel") && computeMap["rhel"] != null&& computeMap["rhel"].containsKey("MDS") && computeMap["rhel"]["MDS"] != null&& computeMap["rhel"]["MDS"].containsKey("cpuCount") && computeMap["rhel"]["MDS"]["cpuCount"] != null&& computeMap["rhel"]["MDS"].containsKey("cpuCount") && computeMap["rhel"]["MDS"]["cpuCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_11">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_11">
+          <text><![CDATA[${"RHEL"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_11">
+          <text><![CDATA[${"MDS"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_11">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("rhel") && computeMap["rhel"] != null&& computeMap["rhel"].containsKey("MDS") && computeMap["rhel"]["MDS"] != null&& computeMap["rhel"]["MDS"].containsKey("cpuCount") && computeMap["rhel"]["MDS"]["cpuCount"] > 0 ? ((computeMap["rhel"]["MDS"]["cpuCount"] / 2).intValue() + ((computeMap["rhel"]["MDS"]["cpuCount"] % 2) > 0 ? 1 : 0)) : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_12">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("rhel") && computeMap["rhel"] != null&& computeMap["rhel"].containsKey("VPE-HOST") && computeMap["rhel"]["VPE-HOST"] != null&& computeMap["rhel"]["VPE-HOST"].containsKey("gosCount") && computeMap["rhel"]["VPE-HOST"]["gosCount"] != null&& computeMap["rhel"]["VPE-HOST"].containsKey("gosCount") && computeMap["rhel"]["VPE-HOST"]["gosCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_12">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_12">
+          <text><![CDATA[${"RHEL"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_12">
+          <text><![CDATA[${"VPE-HOST"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_12">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("rhel") && computeMap["rhel"] != null&& computeMap["rhel"].containsKey("VPE-HOST") && computeMap["rhel"]["VPE-HOST"] != null&& computeMap["rhel"]["VPE-HOST"].containsKey("gosCount") && computeMap["rhel"]["VPE-HOST"]["gosCount"] > 0 ? ((computeMap["rhel"]["VPE-HOST"]["gosCount"] / 2).intValue() + ((computeMap["rhel"]["VPE-HOST"]["gosCount"] % 2) > 0 ? 1 : 0)) : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_13">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("suse") && computeMap["suse"] != null&& computeMap["suse"].containsKey("VPI") && computeMap["suse"]["VPI"] != null&& computeMap["suse"]["VPI"].containsKey("computeCount") && computeMap["suse"]["VPI"]["computeCount"] != null&& computeMap["suse"]["VPI"].containsKey("computeCount") && computeMap["suse"]["VPI"]["computeCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_13">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_13">
+          <text><![CDATA[${"SUSE"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_13">
+          <text><![CDATA[${"VPI"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_13">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("suse") && computeMap["suse"] != null&& computeMap["suse"].containsKey("VPI") && computeMap["suse"]["VPI"] != null&& computeMap["suse"]["VPI"].containsKey("computeCount") && computeMap["suse"]["VPI"]["computeCount"] > 0 ? computeMap["suse"]["VPI"]["computeCount"] : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_14">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("suse") && computeMap["suse"] != null&& computeMap["suse"].containsKey("SAP-VPI") && computeMap["suse"]["SAP-VPI"] != null&& computeMap["suse"]["SAP-VPI"].containsKey("computeCount") && computeMap["suse"]["SAP-VPI"]["computeCount"] != null&& computeMap["suse"]["SAP-VPI"].containsKey("computeCount") && computeMap["suse"]["SAP-VPI"]["computeCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_14">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_14">
+          <text><![CDATA[${"SUSE"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_14">
+          <text><![CDATA[${"SAP-VPI"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_14">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("suse") && computeMap["suse"] != null&& computeMap["suse"].containsKey("SAP-VPI") && computeMap["suse"]["SAP-VPI"] != null&& computeMap["suse"]["SAP-VPI"].containsKey("computeCount") && computeMap["suse"]["SAP-VPI"]["computeCount"] > 0 ? computeMap["suse"]["SAP-VPI"]["computeCount"] : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_15">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("suse") && computeMap["suse"] != null&& computeMap["suse"].containsKey("SAP-vHANA") && computeMap["suse"]["SAP-vHANA"] != null&& computeMap["suse"]["SAP-vHANA"].containsKey("computeCount") && computeMap["suse"]["SAP-vHANA"]["computeCount"] != null&& computeMap["suse"]["SAP-vHANA"].containsKey("computeCount") && computeMap["suse"]["SAP-vHANA"]["computeCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_15">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_15">
+          <text><![CDATA[${"SUSE"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_15">
+          <text><![CDATA[${"SAP-vHANA"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_15">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("suse") && computeMap["suse"] != null&& computeMap["suse"].containsKey("SAP-vHANA") && computeMap["suse"]["SAP-vHANA"] != null&& computeMap["suse"]["SAP-vHANA"].containsKey("computeCount") && computeMap["suse"]["SAP-vHANA"]["computeCount"] > 0 ? computeMap["suse"]["SAP-vHANA"]["computeCount"] : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_16">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("suse") && computeMap["suse"] != null&& computeMap["suse"].containsKey("MDS") && computeMap["suse"]["MDS"] != null&& computeMap["suse"]["MDS"].containsKey("cpuCount") && computeMap["suse"]["MDS"]["cpuCount"] != null&& computeMap["suse"]["MDS"].containsKey("cpuCount") && computeMap["suse"]["MDS"]["cpuCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_16">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_16">
+          <text><![CDATA[${"SUSE"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_16">
+          <text><![CDATA[${"MDS"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_16">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("suse") && computeMap["suse"] != null&& computeMap["suse"].containsKey("MDS") && computeMap["suse"]["MDS"] != null&& computeMap["suse"]["MDS"].containsKey("cpuCount") && computeMap["suse"]["MDS"]["cpuCount"] > 0 ? ((computeMap["suse"]["MDS"]["cpuCount"] / 2).intValue() + ((computeMap["suse"]["MDS"]["cpuCount"] % 2) > 0 ? 1 : 0)) : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_17">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("suse") && computeMap["suse"] != null&& computeMap["suse"].containsKey("VPE-HOST") && computeMap["suse"]["VPE-HOST"] != null&& computeMap["suse"]["VPE-HOST"].containsKey("gosCount") && computeMap["suse"]["VPE-HOST"]["gosCount"] != null&& computeMap["suse"]["VPE-HOST"].containsKey("gosCount") && computeMap["suse"]["VPE-HOST"]["gosCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_17">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_17">
+          <text><![CDATA[${"SUSE"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_17">
+          <text><![CDATA[${"VPE-HOST"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_17">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("suse") && computeMap["suse"] != null&& computeMap["suse"].containsKey("VPE-HOST") && computeMap["suse"]["VPE-HOST"] != null&& computeMap["suse"]["VPE-HOST"].containsKey("gosCount") && computeMap["suse"]["VPE-HOST"]["gosCount"] > 0 ? ((computeMap["suse"]["VPE-HOST"]["gosCount"] / 2).intValue() + ((computeMap["suse"]["VPE-HOST"]["gosCount"] % 2) > 0 ? 1 : 0)) : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_18">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("suse") && computeMap["suse"] != null && computeMap["suse"].containsKey("SAP-pHANA") && computeMap["suse"]["SAP-pHANA"] != null && computeMap["suse"]["SAP-pHANA"].containsKey("cpuCount") && computeMap["suse"]["SAP-pHANA"]["cpuCount"] != null && computeMap["suse"]["SAP-pHANA"]["cpuCount"] > 0 && computeMap["suse"]["SAP-pHANA"].containsKey("socketValue") && computeMap["suse"]["SAP-pHANA"]["socketValue"] != null && computeMap["suse"]["SAP-pHANA"]["socketValue"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_18">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("suse") && computeMap["suse"] != null && computeMap["suse"].containsKey("SAP-pHANA") && computeMap["suse"]["SAP-pHANA"] != null && computeMap["suse"]["SAP-pHANA"].containsKey("socketValue") && computeMap["suse"]["SAP-pHANA"]["socketValue"] != null && (computeMap["suse"]["SAP-pHANA"]["socketValue"] == 2)}]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_18">
+          <text><![CDATA[${"SUSE"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_18">
+          <text><![CDATA[${"SAP-pHANA"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_18">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("suse") && computeMap["suse"] != null&& computeMap["suse"].containsKey("SAP-pHANA") && computeMap["suse"]["SAP-pHANA"] != null&& computeMap["suse"]["SAP-pHANA"].containsKey("cpuCount") && computeMap["suse"]["SAP-pHANA"]["cpuCount"] > 0 ? ((computeMap["suse"]["SAP-pHANA"]["cpuCount"] / 2).intValue() + ((computeMap["suse"]["SAP-pHANA"]["cpuCount"] % 2) > 0 ? 1 : 0)) : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_19">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("suse") && computeMap["suse"] != null && computeMap["suse"].containsKey("SAP-pHANA") && computeMap["suse"]["SAP-pHANA"] != null && computeMap["suse"]["SAP-pHANA"].containsKey("cpuCount") && computeMap["suse"]["SAP-pHANA"]["cpuCount"] != null && computeMap["suse"]["SAP-pHANA"]["cpuCount"] > 0 && computeMap["suse"]["SAP-pHANA"].containsKey("socketValue") && computeMap["suse"]["SAP-pHANA"]["socketValue"] != null && computeMap["suse"]["SAP-pHANA"]["socketValue"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_19">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("suse") && computeMap["suse"] != null && computeMap["suse"].containsKey("SAP-pHANA") && computeMap["suse"]["SAP-pHANA"] != null && computeMap["suse"]["SAP-pHANA"].containsKey("socketValue") && computeMap["suse"]["SAP-pHANA"]["socketValue"] != null && (computeMap["suse"]["SAP-pHANA"]["socketValue"] == 4)}]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_19">
+          <text><![CDATA[${"SUSE"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_19">
+          <text><![CDATA[${"SAP-pHANA"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_19">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("suse") && computeMap["suse"] != null&& computeMap["suse"].containsKey("SAP-pHANA") && computeMap["suse"]["SAP-pHANA"] != null&& computeMap["suse"]["SAP-pHANA"].containsKey("cpuCount") && computeMap["suse"]["SAP-pHANA"]["cpuCount"] > 0 ? ((computeMap["suse"]["SAP-pHANA"]["cpuCount"] / 4).intValue() + ((computeMap["suse"]["SAP-pHANA"]["cpuCount"] % 4) > 0 ? 1 : 0)) : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_20">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("open-source-linux-os") && computeMap["open-source-linux-os"] != null&& computeMap["open-source-linux-os"].containsKey("CENTOS") && computeMap["open-source-linux-os"]["CENTOS"] != null&& computeMap["open-source-linux-os"]["CENTOS"].containsKey("computeCount") && computeMap["open-source-linux-os"]["CENTOS"]["computeCount"] != null&& computeMap["open-source-linux-os"]["CENTOS"].containsKey("computeCount") && computeMap["open-source-linux-os"]["CENTOS"]["computeCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_20">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_20">
+          <text><![CDATA[${"OPEN-SOURCE-LINUX-OS"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_20">
+          <text><![CDATA[${"CENTOS"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_20">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("open-source-linux-os") && computeMap["open-source-linux-os"] != null&& computeMap["open-source-linux-os"].containsKey("CENTOS") && computeMap["open-source-linux-os"]["CENTOS"] != null&& computeMap["open-source-linux-os"]["CENTOS"].containsKey("computeCount") && computeMap["open-source-linux-os"]["CENTOS"]["computeCount"] > 0 ? computeMap["open-source-linux-os"]["CENTOS"]["computeCount"] : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_21">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("open-source-linux-os") && computeMap["open-source-linux-os"] != null&& computeMap["open-source-linux-os"].containsKey("UBUNTU") && computeMap["open-source-linux-os"]["UBUNTU"] != null&& computeMap["open-source-linux-os"]["UBUNTU"].containsKey("computeCount") && computeMap["open-source-linux-os"]["UBUNTU"]["computeCount"] != null&& computeMap["open-source-linux-os"]["UBUNTU"].containsKey("computeCount") && computeMap["open-source-linux-os"]["UBUNTU"]["computeCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_21">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_21">
+          <text><![CDATA[${"OPEN-SOURCE-LINUX-OS"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_21">
+          <text><![CDATA[${"UBUNTU"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_21">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("open-source-linux-os") && computeMap["open-source-linux-os"] != null&& computeMap["open-source-linux-os"].containsKey("UBUNTU") && computeMap["open-source-linux-os"]["UBUNTU"] != null&& computeMap["open-source-linux-os"]["UBUNTU"].containsKey("computeCount") && computeMap["open-source-linux-os"]["UBUNTU"]["computeCount"] > 0 ? computeMap["open-source-linux-os"]["UBUNTU"]["computeCount"] : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_22">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("open-source-linux-os") && computeMap["open-source-linux-os"] != null&& computeMap["open-source-linux-os"].containsKey("OPEN-SOURCE-LINUX") && computeMap["open-source-linux-os"]["OPEN-SOURCE-LINUX"] != null&& computeMap["open-source-linux-os"]["OPEN-SOURCE-LINUX"].containsKey("computeCount") && computeMap["open-source-linux-os"]["OPEN-SOURCE-LINUX"]["computeCount"] != null&& computeMap["open-source-linux-os"]["OPEN-SOURCE-LINUX"].containsKey("computeCount") && computeMap["open-source-linux-os"]["OPEN-SOURCE-LINUX"]["computeCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_22">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_22">
+          <text><![CDATA[${"OPEN-SOURCE-LINUX-OS"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_22">
+          <text><![CDATA[${"OPEN-SOURCE-LINUX"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_22">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("open-source-linux-os") && computeMap["open-source-linux-os"] != null&& computeMap["open-source-linux-os"].containsKey("OPEN-SOURCE-LINUX") && computeMap["open-source-linux-os"]["OPEN-SOURCE-LINUX"] != null&& computeMap["open-source-linux-os"]["OPEN-SOURCE-LINUX"].containsKey("computeCount") && computeMap["open-source-linux-os"]["OPEN-SOURCE-LINUX"]["computeCount"] > 0 ? computeMap["open-source-linux-os"]["OPEN-SOURCE-LINUX"]["computeCount"] : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_23">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("db-ms-sql") && computeMap["db-ms-sql"] != null&& computeMap["db-ms-sql"].containsKey("VPI") && computeMap["db-ms-sql"]["VPI"] != null&& computeMap["db-ms-sql"]["VPI"].containsKey("vCpuCount") && computeMap["db-ms-sql"]["VPI"]["vCpuCount"] != null&& computeMap["db-ms-sql"]["VPI"].containsKey("vCpuCount") && computeMap["db-ms-sql"]["VPI"]["vCpuCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_23">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_23">
+          <text><![CDATA[${"DB-MS-SQL"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_23">
+          <text><![CDATA[${"VPI"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_23">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("db-ms-sql") && computeMap["db-ms-sql"] != null&& computeMap["db-ms-sql"].containsKey("VPI") && computeMap["db-ms-sql"]["VPI"] != null&& computeMap["db-ms-sql"]["VPI"].containsKey("vCpuCount") && computeMap["db-ms-sql"]["VPI"]["vCpuCount"] > 0 ? ((computeMap["db-ms-sql"]["VPI"]["vCpuCount"] / 2).intValue() + ((computeMap["db-ms-sql"]["VPI"]["vCpuCount"] % 2) > 0 ? 1 : 0)) : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_24">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("db-ms-sql") && computeMap["db-ms-sql"] != null&& computeMap["db-ms-sql"].containsKey("VPE-HOST") && computeMap["db-ms-sql"]["VPE-HOST"] != null&& computeMap["db-ms-sql"]["VPE-HOST"].containsKey("vCpuCount") && computeMap["db-ms-sql"]["VPE-HOST"]["vCpuCount"] != null&& computeMap["db-ms-sql"]["VPE-HOST"].containsKey("vCpuCount") && computeMap["db-ms-sql"]["VPE-HOST"]["vCpuCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_24">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_24">
+          <text><![CDATA[${"DB-MS-SQL"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_24">
+          <text><![CDATA[${"VPE-HOST"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_24">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("db-ms-sql") && computeMap["db-ms-sql"] != null&& computeMap["db-ms-sql"].containsKey("VPE-HOST") && computeMap["db-ms-sql"]["VPE-HOST"] != null&& computeMap["db-ms-sql"]["VPE-HOST"].containsKey("vCpuCount") && computeMap["db-ms-sql"]["VPE-HOST"]["vCpuCount"] > 0 ? ((computeMap["db-ms-sql"]["VPE-HOST"]["vCpuCount"] / 2).intValue() + ((computeMap["db-ms-sql"]["VPE-HOST"]["vCpuCount"] % 2) > 0 ? 1 : 0)) : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_25">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("db-ms-sql") && computeMap["db-ms-sql"] != null&& computeMap["db-ms-sql"].containsKey("MDS") && computeMap["db-ms-sql"]["MDS"] != null&& computeMap["db-ms-sql"]["MDS"].containsKey("cpuCount") && computeMap["db-ms-sql"]["MDS"]["cpuCount"] != null&& computeMap["db-ms-sql"]["MDS"].containsKey("cpuCount") && computeMap["db-ms-sql"]["MDS"]["cpuCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_25">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_25">
+          <text><![CDATA[${"DB-MS-SQL"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_25">
+          <text><![CDATA[${"MDS"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_25">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("db-ms-sql") && computeMap["db-ms-sql"] != null&& computeMap["db-ms-sql"].containsKey("MDS") && computeMap["db-ms-sql"]["MDS"] != null&& computeMap["db-ms-sql"]["MDS"].containsKey("cpuCount") && computeMap["db-ms-sql"]["MDS"]["cpuCount"] > 0 ? ((computeMap["db-ms-sql"]["MDS"]["cpuCount"] / 2).intValue() + ((computeMap["db-ms-sql"]["MDS"]["cpuCount"] % 2) > 0 ? 1 : 0)) : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_26">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("db-my-sql") && computeMap["db-my-sql"] != null&& computeMap["db-my-sql"].containsKey("VPI") && computeMap["db-my-sql"]["VPI"] != null&& computeMap["db-my-sql"]["VPI"].containsKey("computeCount") && computeMap["db-my-sql"]["VPI"]["computeCount"] != null&& computeMap["db-my-sql"]["VPI"].containsKey("computeCount") && computeMap["db-my-sql"]["VPI"]["computeCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_26">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_26">
+          <text><![CDATA[${"DB-MY-SQL"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_26">
+          <text><![CDATA[${"VPI"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_26">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("db-my-sql") && computeMap["db-my-sql"] != null&& computeMap["db-my-sql"].containsKey("VPI") && computeMap["db-my-sql"]["VPI"] != null&& computeMap["db-my-sql"]["VPI"].containsKey("computeCount") && computeMap["db-my-sql"]["VPI"]["computeCount"] > 0 ? computeMap["db-my-sql"]["VPI"]["computeCount"] : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_27">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("db-my-sql") && computeMap["db-my-sql"] != null&& computeMap["db-my-sql"].containsKey("MDS") && computeMap["db-my-sql"]["MDS"] != null&& computeMap["db-my-sql"]["MDS"].containsKey("computeCount") && computeMap["db-my-sql"]["MDS"]["computeCount"] != null&& computeMap["db-my-sql"]["MDS"].containsKey("computeCount") && computeMap["db-my-sql"]["MDS"]["computeCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_27">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_27">
+          <text><![CDATA[${"DB-MY-SQL"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_27">
+          <text><![CDATA[${"MDS"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_27">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("db-my-sql") && computeMap["db-my-sql"] != null&& computeMap["db-my-sql"].containsKey("MDS") && computeMap["db-my-sql"]["MDS"] != null&& computeMap["db-my-sql"]["MDS"].containsKey("computeCount") && computeMap["db-my-sql"]["MDS"]["computeCount"] > 0 ? computeMap["db-my-sql"]["MDS"]["computeCount"] : null}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_20e847e8-c7e0-48d7-8e78-80c92846e63d_28">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("db-my-sql") && computeMap["db-my-sql"] != null&& computeMap["db-my-sql"].containsKey("VPE-HOST") && computeMap["db-my-sql"]["VPE-HOST"] != null&& computeMap["db-my-sql"]["VPE-HOST"].containsKey("computeCount") && computeMap["db-my-sql"]["VPE-HOST"]["computeCount"] != null&& computeMap["db-my-sql"]["VPE-HOST"].containsKey("computeCount") && computeMap["db-my-sql"]["VPE-HOST"]["computeCount"] > 0}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_c50e0c17-b104-448c-9148-05996d881195_28">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b53842cd-f0b0-4a4f-b52c-b4213f9aa42e_28">
+          <text><![CDATA[${"DB-MY-SQL"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d5e02e93-cbd1-4da4-881b-9c49081c1e09_28">
+          <text><![CDATA[${"VPE-HOST"}]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e2ea006-27e3-4092-982e-c931d2e3b191_28">
+          <text><![CDATA[${computeMap != null && computeMap.containsKey("db-my-sql") && computeMap["db-my-sql"] != null&& computeMap["db-my-sql"].containsKey("VPE-HOST") && computeMap["db-my-sql"]["VPE-HOST"] != null&& computeMap["db-my-sql"]["VPE-HOST"].containsKey("computeCount") && computeMap["db-my-sql"]["VPE-HOST"]["computeCount"] > 0 ? computeMap["db-my-sql"]["VPE-HOST"]["computeCount"] : null}]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

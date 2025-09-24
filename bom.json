@@ -1,0 +1,986 @@
+{
+  "selections": [
+    {
+      "name": "Network",
+      "products": [
+        {
+          "_id": "68cf1bbf57559cc88127787e",
+          "product": "VPDC",
+          "subProduct": "Shared Firewall",
+          "planRows": [
+            {
+              "id": "row-1758400824881",
+              "selectedPlan": "VPDC-FLEX-1GBPS-3LN-10U-2T",
+              "quantity": 1,
+              "selectedMandatoryPlan": "",
+              "individual_otc": 10000,
+              "individual_arc": 58000,
+              "total_otc": 10000,
+              "total_arc": 58000,
+              "otcFloor": 8000,
+              "arcFloor": 52200,
+              "otcCeiling": 12000,
+              "arcCeiling": 60000,
+              "proposedOTC": 10000,
+              "proposedARC": 58000,
+              "otcMargin": 0,
+              "arcMargin": 0,
+              "lastUpdated": "2025-09-20T21:25:15.498Z",
+              "isModified": false
+            }
+          ],
+          "details": {
+            "status": "success",
+            "productDetails": {
+              "productName": "Shared Firewall",
+              "pseudoId": "STANDARDFIREWALL",
+              "productId": "STANDARDFIREWALL",
+              "description": "Shared Firewall",
+              "category": "Shared Firewall",
+              "parentCategory": "Network"
+            },
+            "plans": [
+              {
+                "planName": "VPDC-FLEX-1GBPS-3LN-10U-2T",
+                "planId": "VPDC-FLEX-1GBPS-3LN-10U-2T",
+                "description": "VPDC-FLEX-1GBPS-3LN-10U-2T",
+                "plan_pseudoId": "VPDC-FLEX-1GBPS-3LN-10U-2T",
+                "planTypeTypeEnumId": "PtService",
+                "uom": "INR",
+                "features": [
+                  "10 SSL VPN User",
+                  "256 GB",
+                  "Per Port"
+                ],
+                "listPrice": {
+                  "otc": 10000,
+                  "arc": 58000,
+                  "mrc": 4833.33,
+                  "hourly": 5000
+                },
+                "maxPrice": {
+                  "otc": 12000,
+                  "arc": 60000,
+                  "mrc": 230000,
+                  "hourly": 7500
+                },
+                "minPrice": {
+                  "otc": 8000,
+                  "arc": 52200,
+                  "mrc": 10000,
+                  "hourly": 3500
+                },
+                "costprice": {
+                  "otc": 5000,
+                  "arc": 10000,
+                  "mrc": 7000,
+                  "hourly": 500
+                }
+              }
+            ],
+            "addons": [
+              {
+                "productName": "VPDC-FLEX-1-ADD-10SSL-USER",
+                "productId": "VPDC-FLEX-1-ADD-10SSL-USER",
+                "productAssocTypeEnumId": "PatAddOn",
+                "pseudoId": "VPDC-FLEX-1-ADD-10SSL-USER",
+                "productTypeEnumId": "PtService",
+                "uom": "INR",
+                "features": [
+                  
+                ],
+                "maxPrice": {
+                  "otc": 0,
+                  "arc": 4600,
+                  "mrc": 383.33,
+                  "hourly": 0
+                },
+                "listPrice": {
+                  "otc": 0,
+                  "arc": 4000,
+                  "mrc": 333,
+                  "hourly": 0
+                },
+                "minPrice": {
+                  "otc": 0,
+                  "arc": 3600,
+                  "mrc": 300.33,
+                  "hourly": 0
+                }
+              },
+              {
+                "productName": "VPDC-FLEX-ADD-10IPSEC-TUNNEL",
+                "productId": "VPDC-FLEX-ADD-10IPSEC-TUNNEL",
+                "productAssocTypeEnumId": "PatAddOn",
+                "pseudoId": "VPDC-FLEX-ADD-10IPSEC-TUNNEL",
+                "productTypeEnumId": "PtService",
+                "uom": "INR",
+                "features": [
+                  
+                ],
+                "listPrice": {
+                  "otc": 0,
+                  "arc": 8000,
+                  "mrc": 666.67,
+                  "hourly": 0
+                },
+                "minPrice": {
+                  "otc": 0,
+                  "arc": 9200,
+                  "mrc": 600,
+                  "hourly": 0
+                },
+                "maxPrice": {
+                  "otc": 0,
+                  "arc": 0,
+                  "mrc": 766.67,
+                  "hourly": 0
+                }
+              },
+              {
+                "productName": "VPDC-FLEX-1-ADD-1LN",
+                "productId": "VPDC-FLEX-1-ADD-1LN",
+                "productAssocTypeEnumId": "PatAddOn",
+                "pseudoId": "VPDC-FLEX-1-ADD-1LN",
+                "productTypeEnumId": "PtService",
+                "uom": "INR",
+                "features": [
+                  
+                ],
+                "listPrice": {
+                  "otc": 0,
+                  "arc": 1000,
+                  "mrc": 83,
+                  "hourly": 0
+                },
+                "minPrice": {
+                  "otc": 0,
+                  "arc": 1150,
+                  "mrc": 95.83,
+                  "hourly": 83.33
+                },
+                "maxPrice": {
+                  "otc": 0,
+                  "arc": 0,
+                  "mrc": 1000,
+                  "hourly": 0
+                }
+              }
+            ],
+            "product": {
+              "status": "success",
+              "productDetails": {
+                "productName": "Shared Firewall",
+                "pseudoId": "STANDARDFIREWALL",
+                "productId": "STANDARDFIREWALL",
+                "description": "Shared Firewall",
+                "category": "Shared Firewall",
+                "parentCategory": "Network"
+              },
+              "plans": [
+                {
+                  "planName": "VPDC-FLEX-1GBPS-3LN-10U-2T",
+                  "planId": "VPDC-FLEX-1GBPS-3LN-10U-2T",
+                  "description": "VPDC-FLEX-1GBPS-3LN-10U-2T",
+                  "plan_pseudoId": "VPDC-FLEX-1GBPS-3LN-10U-2T",
+                  "planTypeTypeEnumId": "PtService",
+                  "uom": "INR",
+                  "features": [
+                    "10 SSL VPN User",
+                    "256 GB",
+                    "Per Port"
+                  ],
+                  "listPrice": {
+                    "otc": 10000,
+                    "arc": 58000,
+                    "mrc": 4833.33,
+                    "hourly": 5000
+                  },
+                  "maxPrice": {
+                    "otc": 12000,
+                    "arc": 60000,
+                    "mrc": 230000,
+                    "hourly": 7500
+                  },
+                  "minPrice": {
+                    "otc": 8000,
+                    "arc": 52200,
+                    "mrc": 10000,
+                    "hourly": 3500
+                  },
+                  "costprice": {
+                    "otc": 5000,
+                    "arc": 10000,
+                    "mrc": 7000,
+                    "hourly": 500
+                  }
+                }
+              ],
+              "addons": [
+                {
+                  "productName": "VPDC-FLEX-1-ADD-10SSL-USER",
+                  "productId": "VPDC-FLEX-1-ADD-10SSL-USER",
+                  "productAssocTypeEnumId": "PatAddOn",
+                  "pseudoId": "VPDC-FLEX-1-ADD-10SSL-USER",
+                  "productTypeEnumId": "PtService",
+                  "uom": "INR",
+                  "features": [
+                    
+                  ],
+                  "maxPrice": {
+                    "otc": 0,
+                    "arc": 4600,
+                    "mrc": 383.33,
+                    "hourly": 0
+                  },
+                  "listPrice": {
+                    "otc": 0,
+                    "arc": 4000,
+                    "mrc": 333,
+                    "hourly": 0
+                  },
+                  "minPrice": {
+                    "otc": 0,
+                    "arc": 3600,
+                    "mrc": 300.33,
+                    "hourly": 0
+                  }
+                },
+                {
+                  "productName": "VPDC-FLEX-ADD-10IPSEC-TUNNEL",
+                  "productId": "VPDC-FLEX-ADD-10IPSEC-TUNNEL",
+                  "productAssocTypeEnumId": "PatAddOn",
+                  "pseudoId": "VPDC-FLEX-ADD-10IPSEC-TUNNEL",
+                  "productTypeEnumId": "PtService",
+                  "uom": "INR",
+                  "features": [
+                    
+                  ],
+                  "listPrice": {
+                    "otc": 0,
+                    "arc": 8000,
+                    "mrc": 666.67,
+                    "hourly": 0
+                  },
+                  "minPrice": {
+                    "otc": 0,
+                    "arc": 9200,
+                    "mrc": 600,
+                    "hourly": 0
+                  },
+                  "maxPrice": {
+                    "otc": 0,
+                    "arc": 0,
+                    "mrc": 766.67,
+                    "hourly": 0
+                  }
+                },
+                {
+                  "productName": "VPDC-FLEX-1-ADD-1LN",
+                  "productId": "VPDC-FLEX-1-ADD-1LN",
+                  "productAssocTypeEnumId": "PatAddOn",
+                  "pseudoId": "VPDC-FLEX-1-ADD-1LN",
+                  "productTypeEnumId": "PtService",
+                  "uom": "INR",
+                  "features": [
+                    
+                  ],
+                  "listPrice": {
+                    "otc": 0,
+                    "arc": 1000,
+                    "mrc": 83,
+                    "hourly": 0
+                  },
+                  "minPrice": {
+                    "otc": 0,
+                    "arc": 1150,
+                    "mrc": 95.83,
+                    "hourly": 83.33
+                  },
+                  "maxPrice": {
+                    "otc": 0,
+                    "arc": 0,
+                    "mrc": 1000,
+                    "hourly": 0
+                  }
+                }
+              ]
+            },
+            "productId": "STANDARDFIREWALL"
+          },
+          "subcategoryId": "STANDARDFIREWALL",
+          "mandatoryProducts": null
+        }
+      ]
+    },
+    {
+      "name": "Compute",
+      "products": [
+        {
+          "_id": "68cf1d7857559cc881277881",
+          "product": "Shared Compute-HA",
+          "subProduct": "VPI-HA",
+          "planRows": [
+            {
+              "id": "row-1758403754170",
+              "selectedPlan": "VPI-HA-1vCPU-1GBvRAM",
+              "quantity": 1,
+              "selectedMandatoryPlan": "",
+              "showAddOns": true,
+              "selectedAddOns": [
+                {
+                  "name": "VPI-HA-ADD-vCPU",
+                  "quantity": 1,
+                  "productId": "VPI-HA-ADD-vCPU",
+                  "pseudoId": "VPI-HA-ADD-vCPU"
+                },
+                {
+                  "name": "VPI-HA-ADD-vRAM",
+                  "quantity": 1,
+                  "productId": "VPI-HA-ADD-vRAM",
+                  "pseudoId": "VPI-HA-ADD-vRAM"
+                }
+              ],
+              "individual_otc": 0,
+              "individual_arc": 21100,
+              "total_otc": 0,
+              "total_arc": 21100,
+              "otcFloor": 0,
+              "arcFloor": 0,
+              "otcCeiling": 0,
+              "arcCeiling": 0,
+              "proposedOTC": 0,
+              "proposedARC": 21100,
+              "otcMargin": 0,
+              "arcMargin": 0,
+              "lastUpdated": "2025-09-20T21:32:34.667Z",
+              "isModified": false
+            }
+          ],
+          "details": {
+            "status": "success",
+            "productDetails": {
+              "productName": "VPI-HA",
+              "pseudoId": "VPI-HA",
+              "productId": "VPI-HA",
+              "category": "VPI-HA",
+              "parentCategory": "Compute"
+            },
+            "plans": [
+              {
+                "planName": "VPI-HA-1vCPU-1GBvRAM",
+                "planId": "VPI-HA-1vCPU-1GBvRAM",
+                "description": "Virtual Private Instance, High Available, 01vCPU (2 GHz &amp; above),1GBvRAM, 99.9% SLA server health monitoring &amp; management",
+                "plan_pseudoId": "VPI-HA-1vCPU-1GBvRAM",
+                "planTypeTypeEnumId": "PtService",
+                "uom": "INR",
+                "features": [
+                  "1 vCPU",
+                  "1 GB vRAM"
+                ],
+                "listPrice": {
+                  "otc": 0,
+                  "arc": 21100,
+                  "mrc": 1758.33,
+                  "hourly": 9.77
+                }
+              }
+            ],
+            "addons": [
+              {
+                "productName": "VPI-HA-ADD-vCPU",
+                "productId": "VPI-HA-ADD-vCPU",
+                "productAssocTypeEnumId": "PatAddOn",
+                "pseudoId": "VPI-HA-ADD-vCPU",
+                "productTypeEnumId": "PtService",
+                "uom": "INR",
+                "features": [
+                  
+                ],
+                "listPrice": {
+                  "otc": 0,
+                  "arc": 8400,
+                  "mrc": 700,
+                  "hourly": 3.89
+                }
+              },
+              {
+                "productName": "VPI-HA-ADD-vRAM",
+                "productId": "VPI-HA-ADD-vRAM",
+                "productAssocTypeEnumId": "PatAddOn",
+                "pseudoId": "VPI-HA-ADD-vRAM",
+                "productTypeEnumId": "PtService",
+                "uom": "INR",
+                "features": [
+                  
+                ],
+                "listPrice": {
+                  "otc": 0,
+                  "arc": 350,
+                  "mrc": 29.17,
+                  "hourly": 0.16
+                }
+              }
+            ],
+            "product": {
+              "status": "success",
+              "productDetails": {
+                "productName": "VPI-HA",
+                "pseudoId": "VPI-HA",
+                "productId": "VPI-HA",
+                "category": "VPI-HA",
+                "parentCategory": "Compute"
+              },
+              "plans": [
+                {
+                  "planName": "VPI-HA-1vCPU-1GBvRAM",
+                  "planId": "VPI-HA-1vCPU-1GBvRAM",
+                  "description": "Virtual Private Instance, High Available, 01vCPU (2 GHz &amp; above),1GBvRAM, 99.9% SLA server health monitoring &amp; management",
+                  "plan_pseudoId": "VPI-HA-1vCPU-1GBvRAM",
+                  "planTypeTypeEnumId": "PtService",
+                  "uom": "INR",
+                  "features": [
+                    "1 vCPU",
+                    "1 GB vRAM"
+                  ],
+                  "listPrice": {
+                    "otc": 0,
+                    "arc": 21100,
+                    "mrc": 1758.33,
+                    "hourly": 9.77
+                  }
+                }
+              ],
+              "addons": [
+                {
+                  "productName": "VPI-HA-ADD-vCPU",
+                  "productId": "VPI-HA-ADD-vCPU",
+                  "productAssocTypeEnumId": "PatAddOn",
+                  "pseudoId": "VPI-HA-ADD-vCPU",
+                  "productTypeEnumId": "PtService",
+                  "uom": "INR",
+                  "features": [
+                    
+                  ],
+                  "listPrice": {
+                    "otc": 0,
+                    "arc": 8400,
+                    "mrc": 700,
+                    "hourly": 3.89
+                  }
+                },
+                {
+                  "productName": "VPI-HA-ADD-vRAM",
+                  "productId": "VPI-HA-ADD-vRAM",
+                  "productAssocTypeEnumId": "PatAddOn",
+                  "pseudoId": "VPI-HA-ADD-vRAM",
+                  "productTypeEnumId": "PtService",
+                  "uom": "INR",
+                  "features": [
+                    
+                  ],
+                  "listPrice": {
+                    "otc": 0,
+                    "arc": 350,
+                    "mrc": 29.17,
+                    "hourly": 0.16
+                  }
+                }
+              ]
+            },
+            "productId": "VPI-HA"
+          },
+          "subcategoryId": "VPI-HA",
+          "mandatoryProducts": null
+        }
+      ]
+    },
+    {
+      "name": "PaaS",
+      "products": [
+        {
+          "_id": "68cf1ebb57559cc881277882",
+          "product": "Operating System Licenses",
+          "subProduct": "WINDOWS-OS",
+          "planRows": [
+            {
+              "id": "row-1758404071350",
+              "selectedPlan": "WINSTD-VPI-PER-2vCPU",
+              "quantity": 1,
+              "selectedMandatoryPlan": "",
+              "individual_otc": 500,
+              "individual_arc": 9637,
+              "total_otc": 500,
+              "total_arc": 9637,
+              "otcFloor": 400,
+              "arcFloor": 6700,
+              "otcCeiling": 800,
+              "arcCeiling": 10000,
+              "proposedOTC": 500,
+              "proposedARC": 9637,
+              "otcMargin": 0,
+              "arcMargin": 0,
+              "lastUpdated": "2025-09-20T21:40:25.374Z",
+              "isModified": false
+            }
+          ],
+          "details": {
+            "status": "success",
+            "productDetails": {
+              "productName": "WINDOWS-OS",
+              "pseudoId": "WINDOWS-OS",
+              "productId": "WINDOWS-OS",
+              "category": "WINDOWS-OS",
+              "parentCategory": "PaaS"
+            },
+            "plans": [
+              {
+                "planName": "WINSTD-MDS-PER-2CORE",
+                "planId": "WINSTD-MDS-PER-2CORE",
+                "description": "Operating system license -Microsoft Windows Server Standard 2012 /2016 /2019 /2022 per 2 Core of MDS. Number of licenses required = (No of Cores per server)/2. Eg. Min qty of licenses to be subscribed per CPU socket = 4 for 08 cores",
+                "plan_pseudoId": "WINSTD-MDS-PER-2CORE",
+                "planTypeTypeEnumId": "PtService",
+                "uom": "INR",
+                "features": [
+                  
+                ],
+                "listPrice": {
+                  "otc": 5000,
+                  "arc": 9637,
+                  "mrc": 8000,
+                  "hourly": 7000
+                },
+                "minPrice": {
+                  "otc": 4000,
+                  "arc": 7000,
+                  "mrc": 5000,
+                  "hourly": 7899
+                },
+                "costprice": {
+                  "otc": 2000,
+                  "arc": 6500,
+                  "mrc": 4500,
+                  "hourly": 6500
+                },
+                "maxPrice": {
+                  "otc": 7000,
+                  "arc": 9800,
+                  "mrc": 10000,
+                  "hourly": 8000
+                }
+              },
+              {
+                "planName": "WINSTD-SAP-VPI-PER-2vCPU",
+                "planId": "WINSTD-SAP-VPI-PER-2vCPU",
+                "description": "Operating system license - Microsoft Windows Server Standard 2012 /2016 /2019 2022 per 2vCPU of SAP-VPI",
+                "plan_pseudoId": "WINSTD-SAP-VPI-PER-2vCPU",
+                "planTypeTypeEnumId": "PtService",
+                "uom": "INR",
+                "features": [
+                  "2 vCPU",
+                  "TESTFEATURES_MP"
+                ],
+                "listPrice": {
+                  "otc": 5000,
+                  "arc": 9637,
+                  "mrc": 8800,
+                  "hourly": 8000
+                },
+                "costprice": {
+                  "otc": 2000,
+                  "arc": 4890,
+                  "mrc": 4000,
+                  "hourly": 4500
+                },
+                "minPrice": {
+                  "otc": 3000,
+                  "arc": 7847,
+                  "mrc": 7500,
+                  "hourly": 6500
+                },
+                "maxPrice": {
+                  "otc": 7000,
+                  "arc": 10000,
+                  "mrc": 9500,
+                  "hourly": 10000
+                }
+              },
+              {
+                "planName": "WINDC-MDS-PER-2CORE",
+                "planId": "WINDC-MDS-PER-2CORE",
+                "description": "Operating system license - Microsoft Windows Datacenter edition 2012 /2016 /2019  /2022 per 2 Core for MDS or PVT cloud Min subscription licensing per VPE host = 12 for 24 cores",
+                "plan_pseudoId": "WINDC-MDS-PER-2CORE",
+                "planTypeTypeEnumId": "PtService",
+                "uom": "INR",
+                "features": [
+                  "2 Core"
+                ],
+                "listPrice": {
+                  "otc": 500,
+                  "arc": 66833,
+                  "mrc": 5569,
+                  "hourly": 6000
+                },
+                "costprice": {
+                  "otc": 100,
+                  "arc": 40000,
+                  "mrc": 2000,
+                  "hourly": 3000
+                },
+                "minPrice": {
+                  "otc": 200,
+                  "arc": 56833,
+                  "mrc": 3500,
+                  "hourly": 4500
+                },
+                "maxPrice": {
+                  "otc": 700,
+                  "arc": 87833,
+                  "mrc": 6000,
+                  "hourly": 8500
+                }
+              },
+              {
+                "planName": "WINDC-VPE-PER-2CORE",
+                "planId": "WINDC-VPE-PER-2CORE",
+                "description": "Operating system license - Microsoft Windows Datacenter edition 2012 /2016 /2019  /2022 per 2 Core for VPE or PVT cloud Min subscription licensing per VPE host = 12 for 24 cores",
+                "plan_pseudoId": "WINDC-VPE-PER-2CORE",
+                "planTypeTypeEnumId": "PtService",
+                "uom": "INR",
+                "features": [
+                  
+                ],
+                "listPrice": {
+                  "otc": 500,
+                  "arc": 66833,
+                  "mrc": 5569,
+                  "hourly": 700
+                },
+                "costprice": {
+                  "otc": 100,
+                  "arc": 36800,
+                  "mrc": 2300,
+                  "hourly": 300
+                },
+                "minPrice": {
+                  "otc": 400,
+                  "arc": 38800,
+                  "mrc": 4000,
+                  "hourly": 400
+                },
+                "maxPrice": {
+                  "otc": 700,
+                  "arc": 98000,
+                  "mrc": 6500,
+                  "hourly": 900
+                }
+              },
+              {
+                "planName": "WINSTD-VPE-PER-2vCPU-PER-GOS",
+                "planId": "WINSTD-VPE-PER-2vCPU-PER-GOS",
+                "description": "Operating system license - Microsoft Windows Standard edition 2012 /2016 /2019 /2022 for VPE or Pvt cloud per 02 vCPU GOS Qty of licenses to be subscribed per GOS  = (Sum of vCPU of all Windows VMs) / 2",
+                "plan_pseudoId": "WINSTD-VPE-PER-2vCPU-PER-GOS",
+                "planTypeTypeEnumId": "PtService",
+                "uom": "INR",
+                "features": [
+                  "2 vCPU"
+                ],
+                "listPrice": {
+                  "otc": 500,
+                  "arc": 9637,
+                  "mrc": 803,
+                  "hourly": 8000
+                },
+                "costprice": {
+                  "otc": 100,
+                  "arc": 4000,
+                  "mrc": 200,
+                  "hourly": 3500
+                },
+                "minPrice": {
+                  "otc": 300,
+                  "arc": 8900,
+                  "mrc": 450,
+                  "hourly": 4500
+                },
+                "maxPrice": {
+                  "otc": 700,
+                  "arc": 1000,
+                  "mrc": 900,
+                  "hourly": 9000
+                }
+              },
+              {
+                "planName": "WINSTD-VPI-PER-2vCPU",
+                "planId": "WINSTD-VPI-PER-2vCPU",
+                "description": "Operating system license - Microsoft Windows Server Standard 2012 /2016 /2019 /2022 per 2vCPU of VPI",
+                "plan_pseudoId": "WINSTD-VPI-PER-2vCPU",
+                "planTypeTypeEnumId": "PtService",
+                "uom": "INR",
+                "features": [
+                  "2 vCPU"
+                ],
+                "listPrice": {
+                  "otc": 500,
+                  "arc": 9637,
+                  "mrc": 803,
+                  "hourly": 7800
+                },
+                "costprice": {
+                  "otc": 100,
+                  "arc": 4600,
+                  "mrc": 490,
+                  "hourly": 4560
+                },
+                "minPrice": {
+                  "otc": 400,
+                  "arc": 6700,
+                  "mrc": 790,
+                  "hourly": 6000
+                },
+                "maxPrice": {
+                  "otc": 800,
+                  "arc": 10000,
+                  "mrc": 900,
+                  "hourly": 9000
+                }
+              }
+            ],
+            "addons": [
+              
+            ],
+            "product": {
+              "status": "success",
+              "productDetails": {
+                "productName": "WINDOWS-OS",
+                "pseudoId": "WINDOWS-OS",
+                "productId": "WINDOWS-OS",
+                "category": "WINDOWS-OS",
+                "parentCategory": "PaaS"
+              },
+              "plans": [
+                {
+                  "planName": "WINSTD-MDS-PER-2CORE",
+                  "planId": "WINSTD-MDS-PER-2CORE",
+                  "description": "Operating system license -Microsoft Windows Server Standard 2012 /2016 /2019 /2022 per 2 Core of MDS. Number of licenses required = (No of Cores per server)/2. Eg. Min qty of licenses to be subscribed per CPU socket = 4 for 08 cores",
+                  "plan_pseudoId": "WINSTD-MDS-PER-2CORE",
+                  "planTypeTypeEnumId": "PtService",
+                  "uom": "INR",
+                  "features": [
+                    
+                  ],
+                  "listPrice": {
+                    "otc": 5000,
+                    "arc": 9637,
+                    "mrc": 8000,
+                    "hourly": 7000
+                  },
+                  "minPrice": {
+                    "otc": 4000,
+                    "arc": 7000,
+                    "mrc": 5000,
+                    "hourly": 7899
+                  },
+                  "costprice": {
+                    "otc": 2000,
+                    "arc": 6500,
+                    "mrc": 4500,
+                    "hourly": 6500
+                  },
+                  "maxPrice": {
+                    "otc": 7000,
+                    "arc": 9800,
+                    "mrc": 10000,
+                    "hourly": 8000
+                  }
+                },
+                {
+                  "planName": "WINSTD-SAP-VPI-PER-2vCPU",
+                  "planId": "WINSTD-SAP-VPI-PER-2vCPU",
+                  "description": "Operating system license - Microsoft Windows Server Standard 2012 /2016 /2019 2022 per 2vCPU of SAP-VPI",
+                  "plan_pseudoId": "WINSTD-SAP-VPI-PER-2vCPU",
+                  "planTypeTypeEnumId": "PtService",
+                  "uom": "INR",
+                  "features": [
+                    "2 vCPU",
+                    "TESTFEATURES_MP"
+                  ],
+                  "listPrice": {
+                    "otc": 5000,
+                    "arc": 9637,
+                    "mrc": 8800,
+                    "hourly": 8000
+                  },
+                  "costprice": {
+                    "otc": 2000,
+                    "arc": 4890,
+                    "mrc": 4000,
+                    "hourly": 4500
+                  },
+                  "minPrice": {
+                    "otc": 3000,
+                    "arc": 7847,
+                    "mrc": 7500,
+                    "hourly": 6500
+                  },
+                  "maxPrice": {
+                    "otc": 7000,
+                    "arc": 10000,
+                    "mrc": 9500,
+                    "hourly": 10000
+                  }
+                },
+                {
+                  "planName": "WINDC-MDS-PER-2CORE",
+                  "planId": "WINDC-MDS-PER-2CORE",
+                  "description": "Operating system license - Microsoft Windows Datacenter edition 2012 /2016 /2019  /2022 per 2 Core for MDS or PVT cloud Min subscription licensing per VPE host = 12 for 24 cores",
+                  "plan_pseudoId": "WINDC-MDS-PER-2CORE",
+                  "planTypeTypeEnumId": "PtService",
+                  "uom": "INR",
+                  "features": [
+                    "2 Core"
+                  ],
+                  "listPrice": {
+                    "otc": 500,
+                    "arc": 66833,
+                    "mrc": 5569,
+                    "hourly": 6000
+                  },
+                  "costprice": {
+                    "otc": 100,
+                    "arc": 40000,
+                    "mrc": 2000,
+                    "hourly": 3000
+                  },
+                  "minPrice": {
+                    "otc": 200,
+                    "arc": 56833,
+                    "mrc": 3500,
+                    "hourly": 4500
+                  },
+                  "maxPrice": {
+                    "otc": 700,
+                    "arc": 87833,
+                    "mrc": 6000,
+                    "hourly": 8500
+                  }
+                },
+                {
+                  "planName": "WINDC-VPE-PER-2CORE",
+                  "planId": "WINDC-VPE-PER-2CORE",
+                  "description": "Operating system license - Microsoft Windows Datacenter edition 2012 /2016 /2019  /2022 per 2 Core for VPE or PVT cloud Min subscription licensing per VPE host = 12 for 24 cores",
+                  "plan_pseudoId": "WINDC-VPE-PER-2CORE",
+                  "planTypeTypeEnumId": "PtService",
+                  "uom": "INR",
+                  "features": [
+                    
+                  ],
+                  "listPrice": {
+                    "otc": 500,
+                    "arc": 66833,
+                    "mrc": 5569,
+                    "hourly": 700
+                  },
+                  "costprice": {
+                    "otc": 100,
+                    "arc": 36800,
+                    "mrc": 2300,
+                    "hourly": 300
+                  },
+                  "minPrice": {
+                    "otc": 400,
+                    "arc": 38800,
+                    "mrc": 4000,
+                    "hourly": 400
+                  },
+                  "maxPrice": {
+                    "otc": 700,
+                    "arc": 98000,
+                    "mrc": 6500,
+                    "hourly": 900
+                  }
+                },
+                {
+                  "planName": "WINSTD-VPE-PER-2vCPU-PER-GOS",
+                  "planId": "WINSTD-VPE-PER-2vCPU-PER-GOS",
+                  "description": "Operating system license - Microsoft Windows Standard edition 2012 /2016 /2019 /2022 for VPE or Pvt cloud per 02 vCPU GOS Qty of licenses to be subscribed per GOS  = (Sum of vCPU of all Windows VMs) / 2",
+                  "plan_pseudoId": "WINSTD-VPE-PER-2vCPU-PER-GOS",
+                  "planTypeTypeEnumId": "PtService",
+                  "uom": "INR",
+                  "features": [
+                    "2 vCPU"
+                  ],
+                  "listPrice": {
+                    "otc": 500,
+                    "arc": 9637,
+                    "mrc": 803,
+                    "hourly": 8000
+                  },
+                  "costprice": {
+                    "otc": 100,
+                    "arc": 4000,
+                    "mrc": 200,
+                    "hourly": 3500
+                  },
+                  "minPrice": {
+                    "otc": 300,
+                    "arc": 8900,
+                    "mrc": 450,
+                    "hourly": 4500
+                  },
+                  "maxPrice": {
+                    "otc": 700,
+                    "arc": 1000,
+                    "mrc": 900,
+                    "hourly": 9000
+                  }
+                },
+                {
+                  "planName": "WINSTD-VPI-PER-2vCPU",
+                  "planId": "WINSTD-VPI-PER-2vCPU",
+                  "description": "Operating system license - Microsoft Windows Server Standard 2012 /2016 /2019 /2022 per 2vCPU of VPI",
+                  "plan_pseudoId": "WINSTD-VPI-PER-2vCPU",
+                  "planTypeTypeEnumId": "PtService",
+                  "uom": "INR",
+                  "features": [
+                    "2 vCPU"
+                  ],
+                  "listPrice": {
+                    "otc": 500,
+                    "arc": 9637,
+                    "mrc": 803,
+                    "hourly": 7800
+                  },
+                  "costprice": {
+                    "otc": 100,
+                    "arc": 4600,
+                    "mrc": 490,
+                    "hourly": 4560
+                  },
+                  "minPrice": {
+                    "otc": 400,
+                    "arc": 6700,
+                    "mrc": 790,
+                    "hourly": 6000
+                  },
+                  "maxPrice": {
+                    "otc": 800,
+                    "arc": 10000,
+                    "mrc": 900,
+                    "hourly": 9000
+                  }
+                }
+              ],
+              "addons": [
+                
+              ]
+            },
+            "productId": "WINDOWS-OS"
+          },
+          "subcategoryId": "WINDOWS-OS",
+          "mandatoryProducts": null
+        }
+      ]
+    }
+  ]
+}

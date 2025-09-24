@@ -1,0 +1,221 @@
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_fc6d7799-7cc1-11f0-9b3f-027b69fc2adf" name="Mandatory Items Validation" namespace="http://www.flowable.org/dmn" exporter="Flowable Open Source Modeler" exporterVersion="6.8.1">
+  <decision id="mandatoryItemsValidation" name="Mandatory Items Validation">
+    <decisionTable id="decisionTable_4c96b180-fc8c-48d5-891b-47fb116c0010" hitPolicy="COLLECT">
+      <input label="Order Type">
+        <inputExpression id="inputExpression_bd747d92-aa43-49dc-927a-c6f41875769d" typeRef="string">
+          <text>orderType</text>
+        </inputExpression>
+      </input>
+      <input label="Has Network with Firewall">
+        <inputExpression id="inputExpression_a015ed38-52cc-41f9-ac65-d2e069ecf16a" typeRef="boolean">
+          <text>hasNetworkItem</text>
+        </inputExpression>
+      </input>
+      <input label="Has Cloud Internet">
+        <inputExpression id="inputExpression_7472ab8b-9cc0-4ed1-aa71-ca1aa132e963" typeRef="boolean">
+          <text>hasCloudInternet</text>
+        </inputExpression>
+      </input>
+      <input label="Has Compute">
+        <inputExpression id="inputExpression_81c24445-75be-44d6-a6f3-05241b67d34c" typeRef="boolean">
+          <text>hasCompute</text>
+        </inputExpression>
+      </input>
+      <input label="Has Compute with PaaS">
+        <inputExpression id="inputExpression_bb91ebdc-7dc6-4a78-b011-a0d8ec99f5af" typeRef="boolean">
+          <text>hasComputePaaS</text>
+        </inputExpression>
+      </input>
+      <input label="Has Storage Min 50GB">
+        <inputExpression id="inputExpression_ebc0e442-3098-4698-8ed2-fbf14f9b306d" typeRef="boolean">
+          <text>hasStorage</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_7f0997e4-d055-4738-8c59-a366e9f0e4cd" label="Is Valid" name="isValid" typeRef="boolean"></output>
+      <output id="outputExpression_d6a0677f-2207-4e7e-a930-e806bcaf8caf" label="Result" name="result" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_bd747d92-aa43-49dc-927a-c6f41875769d_1">
+          <text><![CDATA[== "new"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_a015ed38-52cc-41f9-ac65-d2e069ecf16a_1">
+          <text><![CDATA[== false]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_7472ab8b-9cc0-4ed1-aa71-ca1aa132e963_1">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_81c24445-75be-44d6-a6f3-05241b67d34c_1">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_bb91ebdc-7dc6-4a78-b011-a0d8ec99f5af_1">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_ebc0e442-3098-4698-8ed2-fbf14f9b306d_1">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_7f0997e4-d055-4738-8c59-a366e9f0e4cd_1">
+          <text><![CDATA[false]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d6a0677f-2207-4e7e-a930-e806bcaf8caf_1">
+          <text><![CDATA["VPDC Network Selection with firewall is mandatory for new orders"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_bd747d92-aa43-49dc-927a-c6f41875769d_2">
+          <text><![CDATA[== "new"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_a015ed38-52cc-41f9-ac65-d2e069ecf16a_2">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_7472ab8b-9cc0-4ed1-aa71-ca1aa132e963_2">
+          <text><![CDATA[== false]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_81c24445-75be-44d6-a6f3-05241b67d34c_2">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_bb91ebdc-7dc6-4a78-b011-a0d8ec99f5af_2">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_ebc0e442-3098-4698-8ed2-fbf14f9b306d_2">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_7f0997e4-d055-4738-8c59-a366e9f0e4cd_2">
+          <text><![CDATA[false]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d6a0677f-2207-4e7e-a930-e806bcaf8caf_2">
+          <text><![CDATA["Cloud Internet is mandatory for new orders"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_bd747d92-aa43-49dc-927a-c6f41875769d_3">
+          <text><![CDATA[== "new"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_a015ed38-52cc-41f9-ac65-d2e069ecf16a_3">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_7472ab8b-9cc0-4ed1-aa71-ca1aa132e963_3">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_81c24445-75be-44d6-a6f3-05241b67d34c_3">
+          <text><![CDATA[== false]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_bb91ebdc-7dc6-4a78-b011-a0d8ec99f5af_3">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_ebc0e442-3098-4698-8ed2-fbf14f9b306d_3">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_7f0997e4-d055-4738-8c59-a366e9f0e4cd_3">
+          <text><![CDATA[false]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d6a0677f-2207-4e7e-a930-e806bcaf8caf_3">
+          <text><![CDATA["Compute is mandatory for new orders"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_bd747d92-aa43-49dc-927a-c6f41875769d_4">
+          <text><![CDATA[== "new"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_a015ed38-52cc-41f9-ac65-d2e069ecf16a_4">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_7472ab8b-9cc0-4ed1-aa71-ca1aa132e963_4">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_81c24445-75be-44d6-a6f3-05241b67d34c_4">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_bb91ebdc-7dc6-4a78-b011-a0d8ec99f5af_4">
+          <text><![CDATA[== false]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_ebc0e442-3098-4698-8ed2-fbf14f9b306d_4">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_7f0997e4-d055-4738-8c59-a366e9f0e4cd_4">
+          <text><![CDATA[false]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d6a0677f-2207-4e7e-a930-e806bcaf8caf_4">
+          <text><![CDATA["Compute with PaaS (OS selection) with licenses is mandatory for new orders"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_bd747d92-aa43-49dc-927a-c6f41875769d_5">
+          <text><![CDATA[== "new"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_a015ed38-52cc-41f9-ac65-d2e069ecf16a_5">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_7472ab8b-9cc0-4ed1-aa71-ca1aa132e963_5">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_81c24445-75be-44d6-a6f3-05241b67d34c_5">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_bb91ebdc-7dc6-4a78-b011-a0d8ec99f5af_5">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_ebc0e442-3098-4698-8ed2-fbf14f9b306d_5">
+          <text><![CDATA[== false]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_7f0997e4-d055-4738-8c59-a366e9f0e4cd_5">
+          <text><![CDATA[false]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d6a0677f-2207-4e7e-a930-e806bcaf8caf_5">
+          <text><![CDATA["Storage (min 50 GB) is mandatory for new orders"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_bd747d92-aa43-49dc-927a-c6f41875769d_6">
+          <text><![CDATA[== "new"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_a015ed38-52cc-41f9-ac65-d2e069ecf16a_6">
+          <text><![CDATA[== true]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_7472ab8b-9cc0-4ed1-aa71-ca1aa132e963_6">
+          <text><![CDATA[== true]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_81c24445-75be-44d6-a6f3-05241b67d34c_6">
+          <text><![CDATA[== true]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_bb91ebdc-7dc6-4a78-b011-a0d8ec99f5af_6">
+          <text><![CDATA[== true]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_ebc0e442-3098-4698-8ed2-fbf14f9b306d_6">
+          <text><![CDATA[== true]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_7f0997e4-d055-4738-8c59-a366e9f0e4cd_6">
+          <text><![CDATA[true]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d6a0677f-2207-4e7e-a930-e806bcaf8caf_6">
+          <text><![CDATA["All the mandatory items are present."]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_bd747d92-aa43-49dc-927a-c6f41875769d_7">
+          <text><![CDATA[!= "new"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_a015ed38-52cc-41f9-ac65-d2e069ecf16a_7">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_7472ab8b-9cc0-4ed1-aa71-ca1aa132e963_7">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_81c24445-75be-44d6-a6f3-05241b67d34c_7">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_bb91ebdc-7dc6-4a78-b011-a0d8ec99f5af_7">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_ebc0e442-3098-4698-8ed2-fbf14f9b306d_7">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_7f0997e4-d055-4738-8c59-a366e9f0e4cd_7">
+          <text><![CDATA[true]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d6a0677f-2207-4e7e-a930-e806bcaf8caf_7">
+          <text><![CDATA[""]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

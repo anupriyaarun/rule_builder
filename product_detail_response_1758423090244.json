@@ -1,0 +1,133 @@
+{
+  "status": "success",
+  "productDetails": {
+    "productName": "Shared Firewall",
+    "pseudoId": "STANDARDFIREWALL",
+    "productId": "STANDARDFIREWALL",
+    "description": "Shared Firewall",
+    "category": "Shared Firewall",
+    "parentCategory": "Network"
+  },
+  "plans": [
+    {
+      "planName": "VPDC-FLEX-1GBPS-3LN-10U-2T",
+      "planId": "VPDC-FLEX-1GBPS-3LN-10U-2T",
+      "description": "VPDC-FLEX-1GBPS-3LN-10U-2T",
+      "plan_pseudoId": "VPDC-FLEX-1GBPS-3LN-10U-2T",
+      "planTypeTypeEnumId": "PtService",
+      "uom": "INR",
+      "features": [
+        "10 SSL VPN User",
+        "256 GB",
+        "Per Port"
+      ],
+      "listPrice": {
+        "otc": 10000,
+        "arc": 58000,
+        "mrc": 4833.33,
+        "hourly": 5000
+      },
+      "maxPrice": {
+        "otc": 12000,
+        "arc": 60000,
+        "mrc": 230000,
+        "hourly": 7500
+      },
+      "minPrice": {
+        "otc": 8000,
+        "arc": 52200,
+        "mrc": 10000,
+        "hourly": 3500
+      },
+      "costprice": {
+        "otc": 5000,
+        "arc": 10000,
+        "mrc": 7000,
+        "hourly": 500
+      }
+    }
+  ],
+  "addons": [
+    {
+      "productName": "VPDC-FLEX-1-ADD-10SSL-USER",
+      "productId": "VPDC-FLEX-1-ADD-10SSL-USER",
+      "productAssocTypeEnumId": "PatAddOn",
+      "pseudoId": "VPDC-FLEX-1-ADD-10SSL-USER",
+      "productTypeEnumId": "PtService",
+      "uom": "INR",
+      "features": [],
+      "maxPrice": {
+        "otc": 0,
+        "arc": 4600,
+        "mrc": 383.33,
+        "hourly": 0
+      },
+      "listPrice": {
+        "otc": 0,
+        "arc": 4000,
+        "mrc": 333,
+        "hourly": 0
+      },
+      "minPrice": {
+        "otc": 0,
+        "arc": 3600,
+        "mrc": 300.33,
+        "hourly": 0
+      }
+    },
+    {
+      "productName": "VPDC-FLEX-ADD-10IPSEC-TUNNEL",
+      "productId": "VPDC-FLEX-ADD-10IPSEC-TUNNEL",
+      "productAssocTypeEnumId": "PatAddOn",
+      "pseudoId": "VPDC-FLEX-ADD-10IPSEC-TUNNEL",
+      "productTypeEnumId": "PtService",
+      "uom": "INR",
+      "features": [],
+      "listPrice": {
+        "otc": 0,
+        "arc": 8000,
+        "mrc": 666.67,
+        "hourly": 0
+      },
+      "minPrice": {
+        "otc": 0,
+        "arc": 9200,
+        "mrc": 600,
+        "hourly": 0
+      },
+      "maxPrice": {
+        "otc": 0,
+        "arc": 0,
+        "mrc": 766.67,
+        "hourly": 0
+      }
+    },
+    {
+      "productName": "VPDC-FLEX-1-ADD-1LN",
+      "productId": "VPDC-FLEX-1-ADD-1LN",
+      "productAssocTypeEnumId": "PatAddOn",
+      "pseudoId": "VPDC-FLEX-1-ADD-1LN",
+      "productTypeEnumId": "PtService",
+      "uom": "INR",
+      "features": [],
+      "listPrice": {
+        "otc": 0,
+        "arc": 1000,
+        "mrc": 83,
+        "hourly": 0
+      },
+      "minPrice": {
+        "otc": 0,
+        "arc": 1150,
+        "mrc": 95.83,
+        "hourly": 83.33
+      },
+      "maxPrice": {
+        "otc": 0,
+        "arc": 0,
+        "mrc": 1000,
+        "hourly": 0
+      }
+    }
+  ]
+}

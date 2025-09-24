@@ -1,0 +1,40 @@
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_04b04ae7-7bd8-11f0-b8c3-363fcd10fd52" name="Conditional Validation" namespace="http://www.flowable.org/dmn" exporter="Flowable Open Source Modeler" exporterVersion="6.8.1">
+  <decision id="conditionalValidation" name="Conditional Validation">
+    <decisionTable id="decisionTable_eb527edd-dbe1-47e3-8f52-11480c3f9ad5" hitPolicy="COLLECT">
+      <input label="vCPU Count">
+        <inputExpression id="inputExpression_fb42464b-08a2-4b3b-be32-4394e428aa55" typeRef="number">
+          <text>vCpuCount</text>
+        </inputExpression>
+      </input>
+      <input label="vRAM Count">
+        <inputExpression id="inputExpression_d7d04647-8b1c-4479-86f7-d63099d8d359" typeRef="number">
+          <text>vRamCount</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_80c187a4-ed44-449d-866e-0f4442674f0d" label="Result" name="result" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_fb42464b-08a2-4b3b-be32-4394e428aa55_1">
+          <text><![CDATA[> 0]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_d7d04647-8b1c-4479-86f7-d63099d8d359_1">
+          <text><![CDATA[> 0]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80c187a4-ed44-449d-866e-0f4442674f0d_1">
+          <text><![CDATA[${vCpuCount < vRamCount ? "The vRAM & vCPU values are valid, vRAM is greater than vCPU." : "The vRAM & vCPU values are invalid, vRAM should be >= vCPU."}]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_fb42464b-08a2-4b3b-be32-4394e428aa55_2">
+          <text><![CDATA[> 0]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_d7d04647-8b1c-4479-86f7-d63099d8d359_2">
+          <text><![CDATA[> 0]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80c187a4-ed44-449d-866e-0f4442674f0d_2">
+          <text><![CDATA[${(vCpuCount * 8) <= vRamCount ? "The vRAM & vCPU values are valid, vRAM is 8 times vCPU." : "The vRAM & vCPU values are invalid, vRAM should be 8 times vCPU."}]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

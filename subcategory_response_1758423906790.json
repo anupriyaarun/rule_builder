@@ -1,0 +1,84 @@
+{
+  "status": "success",
+  "categoryDetails": {
+    "categoryId": "100002",
+    "categoryName": "Network",
+    "pseudoId": "CI_NETWORK",
+    "description": "CI - Network Services",
+    "SubCategories": [
+      {
+        "subCategoryId": "VPDC",
+        "subCategoryName": "VPDC",
+        "subCategory_pseudoId": "VPDC",
+        "childCategories": [
+          {
+            "childCategoryId": "STANDARDFIREWALL",
+            "childCategoryName": "Shared Firewall",
+            "description": "Shared Firewall",
+            "pseudoId": "STANDARDFIREWALL"
+          },
+          {
+            "childCategoryId": "NFVFIREWALL",
+            "childCategoryName": "Dedicated Firewall",
+            "description": "Dedicated Firewall",
+            "pseudoId": "NFVFIREWALL"
+          }
+        ]
+      },
+      {
+        "subCategoryId": "LOADBALANCER",
+        "subCategoryName": "LOAD BALANCER",
+        "subCategory_pseudoId": "LOADBALANCER",
+        "childCategories": [
+          {
+            "childCategoryId": "Dedicated",
+            "childCategoryName": "Dedicated Load Balancer",
+            "description": "Dedicated Load Balancer",
+            "pseudoId": "Dedicated"
+          },
+          {
+            "childCategoryId": "MultiTenant",
+            "childCategoryName": "Shared Load Balancer",
+            "description": "Shared Load Balancer",
+            "pseudoId": "MultiTenant"
+          }
+        ],
+        "recommendedService": 1
+      },
+      {
+        "subCategoryId": "MPLS-PORT",
+        "subCategoryName": "Cloud Connect Port",
+        "subCategory_pseudoId": "MPLS-PORT",
+        "childCategories": [],
+        "recommendedService": 1
+      },
+      {
+        "subCategoryId": "SWITCH-PORT",
+        "subCategoryName": "Colo Connect Port",
+        "subCategory_pseudoId": "SWITCH-PORT",
+        "childCategories": [],
+        "recommendedService": 1
+      },
+      {
+        "subCategoryId": "GSLB",
+        "subCategoryName": "Global Load Balancer",
+        "subCategory_pseudoId": "GSLB",
+        "childCategories": [],
+        "recommendedService": 1
+      },
+      {
+        "subCategoryId": "DNS",
+        "subCategoryName": "Domain Name Service",
+        "subCategory_pseudoId": "DNS",
+        "childCategories": [],
+        "recommendedService": 1
+      },
+      {
+        "subCategoryId": "BANDWIDTH",
+        "subCategoryName": "INTERNET",
+        "subCategory_pseudoId": "INTERNET",
+        "childCategories": []
+      }
+    ]
+  }
+}
